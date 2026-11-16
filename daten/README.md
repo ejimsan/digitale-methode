@@ -45,4 +45,4 @@ Die Texte stammen aus dem Electronic Babylonian Library und aus den genannten Or
 
 ## Wie die Dateien entstanden sind
 
-Mit `make_snapshot.py` in diesem Ordner: Es liest die Kapitel und das Wörterbuch aus der eBL-Datenbank, speichert das Wörterbuch unverändert, lädt die Oracc-Archive und ordnet die Oracc-Lemmata über das Feld `oraccWords` des eBL-Wörterbuchs den eBL-Lemmata zu. Die Zuordnung ist ein erster, automatischer Durchgang; sie zu prüfen und zu verbessern ist Aufgabe von Modul 2.
+Mit `make_snapshot.py` in diesem Ordner: Es liest die Kapitel und das Wörterbuch aus der eBL-Datenbank, speichert das Wörterbuch unverändert, lädt die Oracc-Archive und ordnet die Oracc-Lemmata über das Feld `oraccWords` des eBL-Wörterbuchs den eBL-Lemmata zu. Die Zuordnung ist ein erster, automatischer Durchgang; sie zu prüfen und zu verbessern ist Aufgabe von Modul 3.

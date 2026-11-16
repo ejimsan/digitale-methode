@@ -28,6 +28,16 @@ Jedes Modul erhält einen eigenen Ordner mit einer kurzen `README.md` (Fragestel
 - Prompts dokumentieren und speichern, damit die Vorgehensweise nachvollziehbar bleibt.
 - Module möglichst klein halten; etwa 120 Zeilen pro Datei/Modul sind ein guter Richtwert.
 
+## Offene Fragen
+
+Fragen, die alle Module betreffen und gemeinsam zu klären sind:
+
+- Bis wann ist eine Zeile als Zeile zu betrachten?
+- Stammt eine Ergänzung aus einer Parallele, und wie ist der Erhaltungszustand zu berücksichtigen?
+- Wie selten ist die Kombination von Wörtern?
+- Wie lang ist die Überlappung?
+- Gibt es andere Cluster im Text?
+
 ## Material
 
 Kursbeschreibung mit Modulen, Zeitplan und Bibliographie: [Kursbeschreibung.md](Kursbeschreibung.md). Das Material der Einführung liegt im Ordner `_intro`. Jedes Modul hat einen eigenen Ordner (`1_konkordanz`, `2_erhaltung`, `3_oracc`, `4_seltenheit`, `5_tesserae`, `6_zufall`, `7_pruefstein`, `8_formeln`) mit Leitfrage, Lektüre und Prüffall; dort kommt auch das fertige Modul hinein.

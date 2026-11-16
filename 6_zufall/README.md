@@ -1,6 +1,6 @@
 # Modul 6: Zufall oder Zitat?
 
-Vorstellung: 11.12.2026 · Gemeinsame Lektüre der Sitzung: [Wisnom 2019](../Kursbeschreibung.md#wisnom-2019); [Forstall et al. 2015](../Kursbeschreibung.md#forstall-2015)
+Vorstellung: 15.01.2027 (LG, SXu, JEMC) · Gemeinsame Lektüre der Sitzung: [Wisnom 2019](../Kursbeschreibung.md#wisnom-2019); [Forstall et al. 2015](../Kursbeschreibung.md#forstall-2015)
 
 ## Leitfrage
 

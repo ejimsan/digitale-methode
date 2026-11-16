@@ -32,7 +32,7 @@ Die Frage wird in acht Module zerlegt (siehe unten); jede Teilnehmerin und jeder
 
 ## Arbeitsweise und Leistungsnachweis
 
-Die erste Sitzung führt in Python, reguläre Ausdrücke, APIs, GitHub und die Literatursuche ein. Ab der zweiten Sitzung leiten jeweils zwei Teilnehmende die Sitzung und stellen ihr Modul im jeweiligen Stand vor:
+Die erste Sitzung führt in Python, reguläre Ausdrücke, APIs, GitHub und die Literatursuche ein. Ab der zweiten Sitzung leiten die Vortragenden die Sitzung und stellen ihr Modul im jeweiligen Stand vor:
 
 1. **Literatur:** die philologische Studie und die methodische Literatur zum Modul, mit den Kriterien, nach denen dort Parallelen erkannt oder gemessen werden.
 2. **Ansatz:** wie das Problem angegangen wurde und warum so.
@@ -52,27 +52,27 @@ Der Leistungsnachweis besteht aus (1) dem Programmcode des eigenen Moduls im Rep
 - **Inhalt:** Einrichtung von Python und VS Code. Git und GitHub. Regular Expressions. Python I: Program, Variables, Data Types, Lists. Python II: Modules, Functions, Loops, Errors. APIs und JSON. Literatur finden (Google Scholar, Semantic Scholar, ACL Anthology, KeiBi; Zotero). Eine Parallele (Erra I 4 und Assurbanipal); Vorstellung und Verteilung der Module. Nach jedem Block eine Übung, meist an Enūma eliš I 1–4; zum Schluss ein erstes Programm.
 - **Material:** Folien, Übungsblatt 1, bm35407.txt, Handout „Erste Schritte“
 
-**2. 30.10.2026 — Werkzeuge; Module 1 und 2**
+**2. 30.10.2026 — Werkzeuge; Modul 1**
 
 - **Inhalt:** Arbeiten mit einem KI-Assistenten (GitHub Copilot): Aufgaben formulieren, Code lesen, Ergebnisse prüfen. Die Daten von eBL und Oracc.
-- **Module:** 1 (Konkordanz), 2 (Erhaltung und Ergänzung)
+- **Modul:** 1 (Konkordanz; CD)
 - **Lektüre:** [Leonard 2008](#leonard-2008); [Jiménez 2017](#jimenez-2017), 79–82; [Coffee et al. 2013](#coffee-2013)
 
-**3. 13.11.2026 — Module 2 und 4**
+**3. 13.11.2026 — Module 2 und 3**
 
-- **Module:** 3 (Königsinschriften aus Oracc), 4 (Seltenheit)
-- **Lektüre:** [Bach 2024](#bach-2024); [Cobanoglu et al. 2024](#cobanoglu-2024)
+- **Module:** 2 (Erhaltung und Ergänzung; ASe), 3 (Königsinschriften aus Oracc; SXi)
+- **Lektüre:** zu Modul 2: [Leonard 2008](#leonard-2008); [Jiménez 2017](#jimenez-2017), 79–82; [Coffee et al. 2013](#coffee-2013); zu Modul 3: [Bach 2024](#bach-2024); [Cobanoglu et al. 2024](#cobanoglu-2024)
 
-**4. 11.12.2026 — Module 5 und 6**
+**4. 11.12.2026 — Module 4 und 5**
 
-- **Module:** 5 (Tesserae für das Akkadische), 6 (Zufall oder Zitat?)
-- **Lektüre:** [Wisnom 2019](#wisnom-2019); [Forstall et al. 2015](#forstall-2015)
+- **Module:** 4 (Seltenheit; CS), 5 (Tesserae für das Akkadische; HG)
+- **Lektüre:** zu Modul 4: [Bach 2024](#bach-2024); [Cobanoglu et al. 2024](#cobanoglu-2024); zu Modul 5: [Wisnom 2019](#wisnom-2019); [Forstall et al. 2015](#forstall-2015)
 
-**5. 15.01.2027 — Module 7 und 8; der gemeinsame Aufsatz**
+**5. 15.01.2027 — Module 6, 7 und 8; der gemeinsame Aufsatz**
 
-- **Module:** 7 (Prüfstein), 8 (Formel oder Anspielung?)
+- **Module:** 6 (Zufall oder Zitat?; LG, SXu, JEMC), 7 (Prüfstein; ASt), 8 (Formel oder Anspielung?; N.N.)
 - **Inhalt:** Abschlussdiskussion: Was ergibt sich, wenn man die Module verbindet, und was kann ein solches Verfahren nicht leisten? Plan des gemeinsamen Aufsatzes.
-- **Lektüre:** [Seri 2014](#seri-2014); [Coffee et al. 2012](#coffee-2012)
+- **Lektüre:** zu Modul 6: [Wisnom 2019](#wisnom-2019); [Forstall et al. 2015](#forstall-2015); zu den Modulen 7 und 8: [Seri 2014](#seri-2014); [Coffee et al. 2012](#coffee-2012)
 
 ## Module
 
@@ -191,6 +191,8 @@ Die Module sind so angelegt, dass jedes für sich bearbeitet werden kann. Jedes 
 <a id="leonard-2008"></a>Leonard, J. M. (2008): Identifying Inner-Biblical Allusions: Psalm 78 as a Test Case, Journal of Biblical Literature 127, 241–265 (DOI: <https://doi.org/10.2307/25610119>; JSTOR: <https://www.jstor.org/stable/25610119>).
 
 <a id="piantadosi-2014"></a>Piantadosi, S. T. (2014): Zipf’s Word Frequency Law in Natural Language: A Critical Review and Future Directions, Psychonomic Bulletin & Review 21, 1112–1130 (DOI: <https://doi.org/10.3758/s13423-014-0585-6>).
+
+<a id="sahala-2020"></a>Sahala, A./M. Silfverberg/A. Arppe/K. Lindén (2020): BabyFST: Towards a Finite-State Based Computational Model of Ancient Babylonian, in: Proceedings of the Twelfth Language Resources and Evaluation Conference. Marseille, 3886–3894 (<https://aclanthology.org/2020.lrec-1.479/>).
 
 <a id="sahala-2023"></a>Sahala, A./K. Lindén (2023): A Neural Pipeline for POS-tagging and Lemmatizing Cuneiform Languages, in: Proceedings of the Ancient Language Processing Workshop. Varna, 203–212 (<https://aclanthology.org/2023.alp-1.23/>).
 

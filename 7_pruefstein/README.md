@@ -1,6 +1,6 @@
 # Modul 7: Was die Philologie schon weiß: ein Prüfstein
 
-Vorstellung: 15.01.2027 · Gemeinsame Lektüre der Sitzung: [Seri 2014](../Kursbeschreibung.md#seri-2014); [Coffee et al. 2012](../Kursbeschreibung.md#coffee-2012)
+Vorstellung: 15.01.2027 (ASt) · Gemeinsame Lektüre der Sitzung: [Seri 2014](../Kursbeschreibung.md#seri-2014); [Coffee et al. 2012](../Kursbeschreibung.md#coffee-2012)
 
 ## Leitfrage
 

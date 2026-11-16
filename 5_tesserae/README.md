@@ -1,6 +1,6 @@
 # Modul 5: Parallelen finden: Tesserae für das Akkadische
 
-Vorstellung: 11.12.2026 · Gemeinsame Lektüre der Sitzung: [Wisnom 2019](../Kursbeschreibung.md#wisnom-2019); [Forstall et al. 2015](../Kursbeschreibung.md#forstall-2015)
+Vorstellung: 11.12.2026 (HG) · Gemeinsame Lektüre der Sitzung: [Wisnom 2019](../Kursbeschreibung.md#wisnom-2019); [Forstall et al. 2015](../Kursbeschreibung.md#forstall-2015)
 
 ## Leitfrage
 
