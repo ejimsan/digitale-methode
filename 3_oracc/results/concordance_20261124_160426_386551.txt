@@ -1,0 +1,122 @@
+MODULE 3 -> MODULE 1
+Inputs: qaatu, wasmu
+Candidate combinations: 153
+Distinct matching lines: 16
+Scope: all input words in the same line; no fixed order or adjacency.
+
+oracc | Q006483, 480
+Text: a-na er-bet-ti ša₂-a-ri u₂-ša₂-aṣ-bi-ta SI.GAR-ši-in as-mu as-kup-pi {NA₄}pi-li GAL.MEŠ da-ad₂-me ki-šit-ti ŠU.II-ia ṣe-ru-uš-ši-in
+  Combination 1: qaatu -> qātu[hand]N (Oracc): ŠU.II-ia; wasmu -> wasmu[fitting]AJ (Oracc): as-mu
+  Combination 3: qaatu -> qātu[hand]N (Oracc): ŠU.II-ia; wasmu -> asmu I (eBL): as-mu
+  Combination 18: qaatu -> qātu I (eBL): ŠU.II-ia; wasmu -> wasmu[fitting]AJ (Oracc): as-mu
+  Combination 20: qaatu -> qātu I (eBL): ŠU.II-ia; wasmu -> asmu I (eBL): as-mu
+
+oracc | Q007605, r 24
+Text: šal-ši-a-nu AN.ŠAR₂ EN ṣi-i-ru {d}U.GUR qar-rad DINGIR.MEŠ {d}i-šum ša₂ ŠU.II-šu₂ as-ma u₂-tak-ki-lu-ni-ma a-na {KUR}ELAM.MA{KI} iq-bu-u-ni a-la-ku
+  Combination 1: qaatu -> qātu[hand]N (Oracc): ŠU.II-šu₂; wasmu -> wasmu[fitting]AJ (Oracc): as-ma
+  Combination 3: qaatu -> qātu[hand]N (Oracc): ŠU.II-šu₂; wasmu -> asmu I (eBL): as-ma
+  Combination 18: qaatu -> qātu I (eBL): ŠU.II-šu₂; wasmu -> wasmu[fitting]AJ (Oracc): as-ma
+  Combination 20: qaatu -> qātu I (eBL): ŠU.II-šu₂; wasmu -> asmu I (eBL): as-ma
+
+ebl_korpus | L 1.0.5.0 Standard Babylonian I, 4
+Text: %n īšum | ṭābihu | naʾdu | ša ana našê (|) kakkīšu | ezzūti | qātāšu | asmā
+  Combination 2: qaatu -> qātu[hand]N (Oracc): qātāšu; wasmu -> wasāmu[be(come) fitting]V (Oracc): asmā
+  Combination 4: qaatu -> qātu[hand]N (Oracc): qātāšu; wasmu -> asāmu I (eBL): asmā
+  Combination 8: qaatu -> qātu[hand]N (Oracc): qātāšu; wasmu -> asmatti[appropriate]AJ (Oracc): asmā
+  Combination 19: qaatu -> qātu I (eBL): qātāšu; wasmu -> wasāmu[be(come) fitting]V (Oracc): asmā
+  Combination 21: qaatu -> qātu I (eBL): qātāšu; wasmu -> asāmu I (eBL): asmā
+  Combination 25: qaatu -> qātu I (eBL): qātāšu; wasmu -> asmatti[appropriate]AJ (Oracc): asmā
+
+ebl_korpus_manuskripte | Neo-Assyrian, VAT.9162 (ᴬⅠ), 2'
+Text: [x x x ṭa]-bi-hu na-aʾ-du ša₂ ana na#-še*#-e*# {giš#}TUKUL#-MEŠ-šu₂ ez-zu#-ti# ŠU+MIN-šu₂ as#-ma
+  Combination 2: qaatu -> qātu[hand]N (Oracc): ŠU+MIN-šu₂; wasmu -> wasāmu[be(come) fitting]V (Oracc): as#-ma
+  Combination 4: qaatu -> qātu[hand]N (Oracc): ŠU+MIN-šu₂; wasmu -> asāmu I (eBL): as#-ma
+  Combination 8: qaatu -> qātu[hand]N (Oracc): ŠU+MIN-šu₂; wasmu -> asmatti[appropriate]AJ (Oracc): as#-ma
+  Combination 19: qaatu -> qātu I (eBL): ŠU+MIN-šu₂; wasmu -> wasāmu[be(come) fitting]V (Oracc): as#-ma
+  Combination 21: qaatu -> qātu I (eBL): ŠU+MIN-šu₂; wasmu -> asāmu I (eBL): as#-ma
+  Combination 25: qaatu -> qātu I (eBL): ŠU+MIN-šu₂; wasmu -> asmatti[appropriate]AJ (Oracc): as#-ma
+
+oracc | Q004610, ii 1
+Text: {GIŠ}TUKUL {GIŠ}GIDRU {GIŠ}ši-bir-ru si-mat UN.MEŠ ina ŠU-ia u₂-šat-me-hu ina {GIŠ}tukul-ti aš-šur EN GAL-e EN-ia u {d}MAŠ AGA₂ SANGA-ti-ia DU.DU-ku-ma KUR.KUR.MEŠ DU₃-ši-na hur-ša₂-a-ni
+  Combination 10: qaatu -> qātu[hand]N (Oracc): ŠU-ia; wasmu -> simtu[appropriate symbol]N (Oracc): si-mat
+  Combination 14: qaatu -> qātu[hand]N (Oracc): ŠU-ia; wasmu -> simtu I (eBL): si-mat
+  Combination 27: qaatu -> qātu I (eBL): ŠU-ia; wasmu -> simtu[appropriate symbol]N (Oracc): si-mat
+  Combination 31: qaatu -> qātu I (eBL): ŠU-ia; wasmu -> simtu I (eBL): si-mat
+
+oracc | Q006524, 76
+Text: ša ep-šet qa-ti-ia u₂-nak-kar-u₂-ma bu-un-na-ni-ia u₂-sah-hu-u₂ u₂-ṣu-rat eṣ-ṣi-ru u₂-šam-sa-ku si-ma-te-ia u₂-pa-ša₂-ṭu
+  Combination 10: qaatu -> qātu[hand]N (Oracc): qa-ti-ia; wasmu -> simtu[appropriate symbol]N (Oracc): si-ma-te-ia
+  Combination 14: qaatu -> qātu[hand]N (Oracc): qa-ti-ia; wasmu -> simtu I (eBL): si-ma-te-ia
+  Combination 27: qaatu -> qātu I (eBL): qa-ti-ia; wasmu -> simtu[appropriate symbol]N (Oracc): si-ma-te-ia
+  Combination 31: qaatu -> qātu I (eBL): qa-ti-ia; wasmu -> simtu I (eBL): si-ma-te-ia
+
+oracc | Q003277, r 84
+Text: a-na aš₂-rat DINGIR.MEŠ GAL.MEŠ EN.MEŠ-ia u ti-iq-ni DINGIR-ti-šu₂-nu ma-aʾ-diš uš-tar-si-ma ŠU.II-šu₂-nu KU₃.MEŠ u₂-šam-li AGA ni-kil-tu₂ si-mat EN-u-ti
+  Combination 10: qaatu -> qātu[hand]N (Oracc): ŠU.II-šu₂-nu; wasmu -> simtu[appropriate symbol]N (Oracc): si-mat
+  Combination 14: qaatu -> qātu[hand]N (Oracc): ŠU.II-šu₂-nu; wasmu -> simtu I (eBL): si-mat
+  Combination 27: qaatu -> qātu I (eBL): ŠU.II-šu₂-nu; wasmu -> simtu[appropriate symbol]N (Oracc): si-mat
+  Combination 31: qaatu -> qātu I (eBL): ŠU.II-šu₂-nu; wasmu -> simtu I (eBL): si-mat
+
+oracc | Q007542, 16'
+Text: {GIŠ}GIGIR ru-kub EN-ti-šu₂ {GIŠ}GIDRU ṣi-bit ŠU.II-šu₂ {NA₄}KIŠIB si-mat GU₂-šu₂
+  Combination 10: qaatu -> qātu[hand]N (Oracc): ŠU.II-šu₂; wasmu -> simtu[appropriate symbol]N (Oracc): si-mat
+  Combination 14: qaatu -> qātu[hand]N (Oracc): ŠU.II-šu₂; wasmu -> simtu I (eBL): si-mat
+  Combination 27: qaatu -> qātu I (eBL): ŠU.II-šu₂; wasmu -> simtu[appropriate symbol]N (Oracc): si-mat
+  Combination 31: qaatu -> qātu I (eBL): ŠU.II-šu₂; wasmu -> simtu I (eBL): si-mat
+
+oracc | Q003708, v 11
+Text: si-ma-nu-u mim-ma e-peš ME₃ si-mat qa-ti-šu₂
+  Combination 10: qaatu -> qātu[hand]N (Oracc): qa-ti-šu₂; wasmu -> simtu[appropriate symbol]N (Oracc): si-mat
+  Combination 14: qaatu -> qātu[hand]N (Oracc): qa-ti-šu₂; wasmu -> simtu I (eBL): si-mat
+  Combination 27: qaatu -> qātu I (eBL): qa-ti-šu₂; wasmu -> simtu[appropriate symbol]N (Oracc): si-mat
+  Combination 31: qaatu -> qātu I (eBL): qa-ti-šu₂; wasmu -> simtu I (eBL): si-mat
+
+oracc | Q007563, o 3'
+Text: x e-peš si-ma-a-ti-šu₂-nu MAH.MEŠ u₂-mal-la-a ŠU.II-u-a
+  Combination 10: qaatu -> qātu[hand]N (Oracc): ŠU.II-u-a; wasmu -> simtu[appropriate symbol]N (Oracc): si-ma-a-ti-šu₂-nu
+  Combination 14: qaatu -> qātu[hand]N (Oracc): ŠU.II-u-a; wasmu -> simtu I (eBL): si-ma-a-ti-šu₂-nu
+  Combination 27: qaatu -> qātu I (eBL): ŠU.II-u-a; wasmu -> simtu[appropriate symbol]N (Oracc): si-ma-a-ti-šu₂-nu
+  Combination 31: qaatu -> qātu I (eBL): ŠU.II-u-a; wasmu -> simtu I (eBL): si-ma-a-ti-šu₂-nu
+
+oracc | Q003710, vi 18
+Text: mim-ma e-peš ME₃ si-mat ŠU.II-šu₂
+  Combination 10: qaatu -> qātu[hand]N (Oracc): ŠU.II-šu₂; wasmu -> simtu[appropriate symbol]N (Oracc): si-mat
+  Combination 14: qaatu -> qātu[hand]N (Oracc): ŠU.II-šu₂; wasmu -> simtu I (eBL): si-mat
+  Combination 27: qaatu -> qātu I (eBL): ŠU.II-šu₂; wasmu -> simtu[appropriate symbol]N (Oracc): si-mat
+  Combination 31: qaatu -> qātu I (eBL): ŠU.II-šu₂; wasmu -> simtu I (eBL): si-mat
+
+oracc | Q003728, 4
+Text: {GIŠ}PAN si-mat A₂.II-šu ik-si-ma ŠU.II ra-ma-ni-šu₂
+  Combination 10: qaatu -> qātu[hand]N (Oracc): ŠU.II; wasmu -> simtu[appropriate symbol]N (Oracc): si-mat
+  Combination 14: qaatu -> qātu[hand]N (Oracc): ŠU.II; wasmu -> simtu I (eBL): si-mat
+  Combination 27: qaatu -> qātu I (eBL): ŠU.II; wasmu -> simtu[appropriate symbol]N (Oracc): si-mat
+  Combination 31: qaatu -> qātu I (eBL): ŠU.II; wasmu -> simtu I (eBL): si-mat
+
+oracc | Q003496, vi 12
+Text: qiš-še-e si-ma-ni u₂-na-kis qa-ti-šu₂-un
+  Combination 11: qaatu -> qātu[hand]N (Oracc): qa-ti-šu₂-un; wasmu -> simānu[(right) occasion]N (Oracc): si-ma-ni
+  Combination 15: qaatu -> qātu[hand]N (Oracc): qa-ti-šu₂-un; wasmu -> simānu I (eBL): si-ma-ni
+  Combination 28: qaatu -> qātu I (eBL): qa-ti-šu₂-un; wasmu -> simānu[(right) occasion]N (Oracc): si-ma-ni
+  Combination 32: qaatu -> qātu I (eBL): qa-ti-šu₂-un; wasmu -> simānu I (eBL): si-ma-ni
+
+oracc | Q004035, 93
+Text: bal-ta-šu₂-un a-bu-ut ki-ma bi-ni qiš-še-e si-ma-ni u₂-na-kis qa-ti-šu₂-un HAR.MEŠ as-pi KU₃.GI KI.SAG
+  Combination 11: qaatu -> qātu[hand]N (Oracc): qa-ti-šu₂-un; wasmu -> simānu[(right) occasion]N (Oracc): si-ma-ni
+  Combination 15: qaatu -> qātu[hand]N (Oracc): qa-ti-šu₂-un; wasmu -> simānu I (eBL): si-ma-ni
+  Combination 28: qaatu -> qātu I (eBL): qa-ti-šu₂-un; wasmu -> simānu[(right) occasion]N (Oracc): si-ma-ni
+  Combination 32: qaatu -> qātu I (eBL): qa-ti-šu₂-un; wasmu -> simānu I (eBL): si-ma-ni
+
+oracc | Q003497, vi 9
+Text: ki-ma bi-ni qiš-še-e si-ma-ni u₂-na-kis qa-ti-šu₂-un
+  Combination 11: qaatu -> qātu[hand]N (Oracc): qa-ti-šu₂-un; wasmu -> simānu[(right) occasion]N (Oracc): si-ma-ni
+  Combination 15: qaatu -> qātu[hand]N (Oracc): qa-ti-šu₂-un; wasmu -> simānu I (eBL): si-ma-ni
+  Combination 28: qaatu -> qātu I (eBL): qa-ti-šu₂-un; wasmu -> simānu[(right) occasion]N (Oracc): si-ma-ni
+  Combination 32: qaatu -> qātu I (eBL): qa-ti-šu₂-un; wasmu -> simānu I (eBL): si-ma-ni
+
+oracc | Q003492, vi 3'
+Text: si-ma-ni u₂-na-kis qa-ti-šu₂-un
+  Combination 11: qaatu -> qātu[hand]N (Oracc): qa-ti-šu₂-un; wasmu -> simānu[(right) occasion]N (Oracc): si-ma-ni
+  Combination 15: qaatu -> qātu[hand]N (Oracc): qa-ti-šu₂-un; wasmu -> simānu I (eBL): si-ma-ni
+  Combination 28: qaatu -> qātu I (eBL): qa-ti-šu₂-un; wasmu -> simānu[(right) occasion]N (Oracc): si-ma-ni
+  Combination 32: qaatu -> qātu I (eBL): qa-ti-šu₂-un; wasmu -> simānu I (eBL): si-ma-ni
+

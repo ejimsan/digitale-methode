@@ -1,0 +1,5332 @@
+{
+  "combination_count": 153,
+  "module1_calls": 96,
+  "corpus_index": {
+    "ebl_korpus": {
+      "scanned": 13996,
+      "retained": 1
+    },
+    "ebl_korpus_manuskripte": {
+      "scanned": 52018,
+      "retained": 1
+    },
+    "oracc": {
+      "scanned": 164356,
+      "retained": 14
+    }
+  },
+  "search_scope": "same corpus row; all input groups required; no order or adjacency constraint",
+  "queries": [
+    {
+      "id": 1,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "qātu[hand]N",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasmu[fitting]AJ",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        }
+      ],
+      "hit_ids": [
+        "oracc:33583",
+        "oracc:50510"
+      ],
+      "hit_count": 2
+    },
+    {
+      "id": 2,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "qātu[hand]N",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasāmu[be(come) fitting]V",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        }
+      ],
+      "hit_ids": [
+        "ebl_korpus:8915",
+        "ebl_korpus_manuskripte:23265"
+      ],
+      "hit_count": 2
+    },
+    {
+      "id": 3,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "qātu[hand]N",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmu I",
+          "type": 1,
+          "color": "black",
+          "number": 3
+        }
+      ],
+      "hit_ids": [
+        "oracc:33583",
+        "oracc:50510"
+      ],
+      "hit_count": 2
+    },
+    {
+      "id": 4,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "qātu[hand]N",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        },
+        {
+          "source": "eBL",
+          "lemma": "asāmu I",
+          "type": 1,
+          "color": "black",
+          "number": 4
+        }
+      ],
+      "hit_ids": [
+        "ebl_korpus:8915",
+        "ebl_korpus_manuskripte:23265"
+      ],
+      "hit_count": 2
+    },
+    {
+      "id": 5,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "qātu[hand]N",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmu[fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 5
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 6,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "qātu[hand]N",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        },
+        {
+          "source": "Oracc",
+          "lemma": "šūsumu[very fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 6
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 7,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "qātu[hand]N",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        },
+        {
+          "source": "eBL",
+          "lemma": "šūsumu I",
+          "type": 2,
+          "color": "blue",
+          "number": 7
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 8,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "qātu[hand]N",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmatti[appropriate]AJ",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        }
+      ],
+      "hit_ids": [
+        "ebl_korpus:8915",
+        "ebl_korpus_manuskripte:23265"
+      ],
+      "hit_count": 2
+    },
+    {
+      "id": 9,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "qātu[hand]N",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmiš[in a fitting manner]AV",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 10,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "qātu[hand]N",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simtu[appropriate symbol]N",
+          "type": 3,
+          "color": "green",
+          "number": 10
+        }
+      ],
+      "hit_ids": [
+        "oracc:11908",
+        "oracc:30635",
+        "oracc:47990",
+        "oracc:51485",
+        "oracc:57195",
+        "oracc:57752",
+        "oracc:59985",
+        "oracc:60689"
+      ],
+      "hit_count": 8
+    },
+    {
+      "id": 11,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "qātu[hand]N",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simānu[(right) occasion]N",
+          "type": 3,
+          "color": "green",
+          "number": 11
+        }
+      ],
+      "hit_ids": [
+        "oracc:36278",
+        "oracc:36467",
+        "oracc:37072",
+        "oracc:38604"
+      ],
+      "hit_count": 4
+    },
+    {
+      "id": 12,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "qātu[hand]N",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        },
+        {
+          "source": "eBL",
+          "lemma": "Simanu I",
+          "type": 3,
+          "color": "green",
+          "number": 12
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 13,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "qātu[hand]N",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmiš I",
+          "type": 3,
+          "color": "green",
+          "number": 13
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 14,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "qātu[hand]N",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        },
+        {
+          "source": "eBL",
+          "lemma": "simtu I",
+          "type": 3,
+          "color": "green",
+          "number": 14
+        }
+      ],
+      "hit_ids": [
+        "oracc:11908",
+        "oracc:30635",
+        "oracc:47990",
+        "oracc:51485",
+        "oracc:57195",
+        "oracc:57752",
+        "oracc:59985",
+        "oracc:60689"
+      ],
+      "hit_count": 8
+    },
+    {
+      "id": 15,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "qātu[hand]N",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        },
+        {
+          "source": "eBL",
+          "lemma": "simānu I",
+          "type": 3,
+          "color": "green",
+          "number": 15
+        }
+      ],
+      "hit_ids": [
+        "oracc:36278",
+        "oracc:36467",
+        "oracc:37072",
+        "oracc:38604"
+      ],
+      "hit_count": 4
+    },
+    {
+      "id": 16,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "qātu[hand]N",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        },
+        {
+          "source": "eBL",
+          "lemma": "usmu I",
+          "type": 3,
+          "color": "green",
+          "number": 16
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 17,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "qātu[hand]N",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        },
+        {
+          "source": "eBL",
+          "lemma": "wussumu I",
+          "type": 3,
+          "color": "green",
+          "number": 17
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 18,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātu I",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasmu[fitting]AJ",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        }
+      ],
+      "hit_ids": [
+        "oracc:33583",
+        "oracc:50510"
+      ],
+      "hit_count": 2
+    },
+    {
+      "id": 19,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātu I",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasāmu[be(come) fitting]V",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        }
+      ],
+      "hit_ids": [
+        "ebl_korpus:8915",
+        "ebl_korpus_manuskripte:23265"
+      ],
+      "hit_count": 2
+    },
+    {
+      "id": 20,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātu I",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmu I",
+          "type": 1,
+          "color": "black",
+          "number": 3
+        }
+      ],
+      "hit_ids": [
+        "oracc:33583",
+        "oracc:50510"
+      ],
+      "hit_count": 2
+    },
+    {
+      "id": 21,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātu I",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        },
+        {
+          "source": "eBL",
+          "lemma": "asāmu I",
+          "type": 1,
+          "color": "black",
+          "number": 4
+        }
+      ],
+      "hit_ids": [
+        "ebl_korpus:8915",
+        "ebl_korpus_manuskripte:23265"
+      ],
+      "hit_count": 2
+    },
+    {
+      "id": 22,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātu I",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmu[fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 5
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 23,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātu I",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        },
+        {
+          "source": "Oracc",
+          "lemma": "šūsumu[very fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 6
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 24,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātu I",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        },
+        {
+          "source": "eBL",
+          "lemma": "šūsumu I",
+          "type": 2,
+          "color": "blue",
+          "number": 7
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 25,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātu I",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmatti[appropriate]AJ",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        }
+      ],
+      "hit_ids": [
+        "ebl_korpus:8915",
+        "ebl_korpus_manuskripte:23265"
+      ],
+      "hit_count": 2
+    },
+    {
+      "id": 26,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātu I",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmiš[in a fitting manner]AV",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 27,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātu I",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simtu[appropriate symbol]N",
+          "type": 3,
+          "color": "green",
+          "number": 10
+        }
+      ],
+      "hit_ids": [
+        "oracc:11908",
+        "oracc:30635",
+        "oracc:47990",
+        "oracc:51485",
+        "oracc:57195",
+        "oracc:57752",
+        "oracc:59985",
+        "oracc:60689"
+      ],
+      "hit_count": 8
+    },
+    {
+      "id": 28,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātu I",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simānu[(right) occasion]N",
+          "type": 3,
+          "color": "green",
+          "number": 11
+        }
+      ],
+      "hit_ids": [
+        "oracc:36278",
+        "oracc:36467",
+        "oracc:37072",
+        "oracc:38604"
+      ],
+      "hit_count": 4
+    },
+    {
+      "id": 29,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātu I",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        },
+        {
+          "source": "eBL",
+          "lemma": "Simanu I",
+          "type": 3,
+          "color": "green",
+          "number": 12
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 30,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātu I",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmiš I",
+          "type": 3,
+          "color": "green",
+          "number": 13
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 31,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātu I",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        },
+        {
+          "source": "eBL",
+          "lemma": "simtu I",
+          "type": 3,
+          "color": "green",
+          "number": 14
+        }
+      ],
+      "hit_ids": [
+        "oracc:11908",
+        "oracc:30635",
+        "oracc:47990",
+        "oracc:51485",
+        "oracc:57195",
+        "oracc:57752",
+        "oracc:59985",
+        "oracc:60689"
+      ],
+      "hit_count": 8
+    },
+    {
+      "id": 32,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātu I",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        },
+        {
+          "source": "eBL",
+          "lemma": "simānu I",
+          "type": 3,
+          "color": "green",
+          "number": 15
+        }
+      ],
+      "hit_ids": [
+        "oracc:36278",
+        "oracc:36467",
+        "oracc:37072",
+        "oracc:38604"
+      ],
+      "hit_count": 4
+    },
+    {
+      "id": 33,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātu I",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        },
+        {
+          "source": "eBL",
+          "lemma": "usmu I",
+          "type": 3,
+          "color": "green",
+          "number": 16
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 34,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātu I",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        },
+        {
+          "source": "eBL",
+          "lemma": "wussumu I",
+          "type": 3,
+          "color": "green",
+          "number": 17
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 35,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "izqātu[fetters]N",
+          "type": 3,
+          "color": "green",
+          "number": 3
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasmu[fitting]AJ",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 36,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "izqātu[fetters]N",
+          "type": 3,
+          "color": "green",
+          "number": 3
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasāmu[be(come) fitting]V",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 37,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "izqātu[fetters]N",
+          "type": 3,
+          "color": "green",
+          "number": 3
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmu I",
+          "type": 1,
+          "color": "black",
+          "number": 3
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 38,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "izqātu[fetters]N",
+          "type": 3,
+          "color": "green",
+          "number": 3
+        },
+        {
+          "source": "eBL",
+          "lemma": "asāmu I",
+          "type": 1,
+          "color": "black",
+          "number": 4
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 39,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "izqātu[fetters]N",
+          "type": 3,
+          "color": "green",
+          "number": 3
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmu[fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 5
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 40,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "izqātu[fetters]N",
+          "type": 3,
+          "color": "green",
+          "number": 3
+        },
+        {
+          "source": "Oracc",
+          "lemma": "šūsumu[very fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 6
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 41,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "izqātu[fetters]N",
+          "type": 3,
+          "color": "green",
+          "number": 3
+        },
+        {
+          "source": "eBL",
+          "lemma": "šūsumu I",
+          "type": 2,
+          "color": "blue",
+          "number": 7
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 42,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "izqātu[fetters]N",
+          "type": 3,
+          "color": "green",
+          "number": 3
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmatti[appropriate]AJ",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 43,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "izqātu[fetters]N",
+          "type": 3,
+          "color": "green",
+          "number": 3
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmiš[in a fitting manner]AV",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 44,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "izqātu[fetters]N",
+          "type": 3,
+          "color": "green",
+          "number": 3
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simtu[appropriate symbol]N",
+          "type": 3,
+          "color": "green",
+          "number": 10
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 45,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "izqātu[fetters]N",
+          "type": 3,
+          "color": "green",
+          "number": 3
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simānu[(right) occasion]N",
+          "type": 3,
+          "color": "green",
+          "number": 11
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 46,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "izqātu[fetters]N",
+          "type": 3,
+          "color": "green",
+          "number": 3
+        },
+        {
+          "source": "eBL",
+          "lemma": "Simanu I",
+          "type": 3,
+          "color": "green",
+          "number": 12
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 47,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "izqātu[fetters]N",
+          "type": 3,
+          "color": "green",
+          "number": 3
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmiš I",
+          "type": 3,
+          "color": "green",
+          "number": 13
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 48,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "izqātu[fetters]N",
+          "type": 3,
+          "color": "green",
+          "number": 3
+        },
+        {
+          "source": "eBL",
+          "lemma": "simtu I",
+          "type": 3,
+          "color": "green",
+          "number": 14
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 49,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "izqātu[fetters]N",
+          "type": 3,
+          "color": "green",
+          "number": 3
+        },
+        {
+          "source": "eBL",
+          "lemma": "simānu I",
+          "type": 3,
+          "color": "green",
+          "number": 15
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 50,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "izqātu[fetters]N",
+          "type": 3,
+          "color": "green",
+          "number": 3
+        },
+        {
+          "source": "eBL",
+          "lemma": "usmu I",
+          "type": 3,
+          "color": "green",
+          "number": 16
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 51,
+      "candidates": [
+        {
+          "source": "Oracc",
+          "lemma": "izqātu[fetters]N",
+          "type": 3,
+          "color": "green",
+          "number": 3
+        },
+        {
+          "source": "eBL",
+          "lemma": "wussumu I",
+          "type": 3,
+          "color": "green",
+          "number": 17
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 52,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "izqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 4
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasmu[fitting]AJ",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 53,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "izqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 4
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasāmu[be(come) fitting]V",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 54,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "izqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 4
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmu I",
+          "type": 1,
+          "color": "black",
+          "number": 3
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 55,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "izqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 4
+        },
+        {
+          "source": "eBL",
+          "lemma": "asāmu I",
+          "type": 1,
+          "color": "black",
+          "number": 4
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 56,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "izqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 4
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmu[fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 5
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 57,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "izqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 4
+        },
+        {
+          "source": "Oracc",
+          "lemma": "šūsumu[very fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 6
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 58,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "izqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 4
+        },
+        {
+          "source": "eBL",
+          "lemma": "šūsumu I",
+          "type": 2,
+          "color": "blue",
+          "number": 7
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 59,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "izqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 4
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmatti[appropriate]AJ",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 60,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "izqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 4
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmiš[in a fitting manner]AV",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 61,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "izqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 4
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simtu[appropriate symbol]N",
+          "type": 3,
+          "color": "green",
+          "number": 10
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 62,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "izqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 4
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simānu[(right) occasion]N",
+          "type": 3,
+          "color": "green",
+          "number": 11
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 63,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "izqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 4
+        },
+        {
+          "source": "eBL",
+          "lemma": "Simanu I",
+          "type": 3,
+          "color": "green",
+          "number": 12
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 64,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "izqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 4
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmiš I",
+          "type": 3,
+          "color": "green",
+          "number": 13
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 65,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "izqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 4
+        },
+        {
+          "source": "eBL",
+          "lemma": "simtu I",
+          "type": 3,
+          "color": "green",
+          "number": 14
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 66,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "izqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 4
+        },
+        {
+          "source": "eBL",
+          "lemma": "simānu I",
+          "type": 3,
+          "color": "green",
+          "number": 15
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 67,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "izqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 4
+        },
+        {
+          "source": "eBL",
+          "lemma": "usmu I",
+          "type": 3,
+          "color": "green",
+          "number": 16
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 68,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "izqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 4
+        },
+        {
+          "source": "eBL",
+          "lemma": "wussumu I",
+          "type": 3,
+          "color": "green",
+          "number": 17
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 69,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātam I",
+          "type": 3,
+          "color": "green",
+          "number": 5
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasmu[fitting]AJ",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 70,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātam I",
+          "type": 3,
+          "color": "green",
+          "number": 5
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasāmu[be(come) fitting]V",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 71,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātam I",
+          "type": 3,
+          "color": "green",
+          "number": 5
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmu I",
+          "type": 1,
+          "color": "black",
+          "number": 3
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 72,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātam I",
+          "type": 3,
+          "color": "green",
+          "number": 5
+        },
+        {
+          "source": "eBL",
+          "lemma": "asāmu I",
+          "type": 1,
+          "color": "black",
+          "number": 4
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 73,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātam I",
+          "type": 3,
+          "color": "green",
+          "number": 5
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmu[fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 5
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 74,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātam I",
+          "type": 3,
+          "color": "green",
+          "number": 5
+        },
+        {
+          "source": "Oracc",
+          "lemma": "šūsumu[very fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 6
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 75,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātam I",
+          "type": 3,
+          "color": "green",
+          "number": 5
+        },
+        {
+          "source": "eBL",
+          "lemma": "šūsumu I",
+          "type": 2,
+          "color": "blue",
+          "number": 7
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 76,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātam I",
+          "type": 3,
+          "color": "green",
+          "number": 5
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmatti[appropriate]AJ",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 77,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātam I",
+          "type": 3,
+          "color": "green",
+          "number": 5
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmiš[in a fitting manner]AV",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 78,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātam I",
+          "type": 3,
+          "color": "green",
+          "number": 5
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simtu[appropriate symbol]N",
+          "type": 3,
+          "color": "green",
+          "number": 10
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 79,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātam I",
+          "type": 3,
+          "color": "green",
+          "number": 5
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simānu[(right) occasion]N",
+          "type": 3,
+          "color": "green",
+          "number": 11
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 80,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātam I",
+          "type": 3,
+          "color": "green",
+          "number": 5
+        },
+        {
+          "source": "eBL",
+          "lemma": "Simanu I",
+          "type": 3,
+          "color": "green",
+          "number": 12
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 81,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātam I",
+          "type": 3,
+          "color": "green",
+          "number": 5
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmiš I",
+          "type": 3,
+          "color": "green",
+          "number": 13
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 82,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātam I",
+          "type": 3,
+          "color": "green",
+          "number": 5
+        },
+        {
+          "source": "eBL",
+          "lemma": "simtu I",
+          "type": 3,
+          "color": "green",
+          "number": 14
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 83,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātam I",
+          "type": 3,
+          "color": "green",
+          "number": 5
+        },
+        {
+          "source": "eBL",
+          "lemma": "simānu I",
+          "type": 3,
+          "color": "green",
+          "number": 15
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 84,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātam I",
+          "type": 3,
+          "color": "green",
+          "number": 5
+        },
+        {
+          "source": "eBL",
+          "lemma": "usmu I",
+          "type": 3,
+          "color": "green",
+          "number": 16
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 85,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātam I",
+          "type": 3,
+          "color": "green",
+          "number": 5
+        },
+        {
+          "source": "eBL",
+          "lemma": "wussumu I",
+          "type": 3,
+          "color": "green",
+          "number": 17
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 86,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātamma I",
+          "type": 3,
+          "color": "green",
+          "number": 6
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasmu[fitting]AJ",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 87,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātamma I",
+          "type": 3,
+          "color": "green",
+          "number": 6
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasāmu[be(come) fitting]V",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 88,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātamma I",
+          "type": 3,
+          "color": "green",
+          "number": 6
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmu I",
+          "type": 1,
+          "color": "black",
+          "number": 3
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 89,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātamma I",
+          "type": 3,
+          "color": "green",
+          "number": 6
+        },
+        {
+          "source": "eBL",
+          "lemma": "asāmu I",
+          "type": 1,
+          "color": "black",
+          "number": 4
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 90,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātamma I",
+          "type": 3,
+          "color": "green",
+          "number": 6
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmu[fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 5
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 91,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātamma I",
+          "type": 3,
+          "color": "green",
+          "number": 6
+        },
+        {
+          "source": "Oracc",
+          "lemma": "šūsumu[very fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 6
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 92,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātamma I",
+          "type": 3,
+          "color": "green",
+          "number": 6
+        },
+        {
+          "source": "eBL",
+          "lemma": "šūsumu I",
+          "type": 2,
+          "color": "blue",
+          "number": 7
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 93,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātamma I",
+          "type": 3,
+          "color": "green",
+          "number": 6
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmatti[appropriate]AJ",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 94,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātamma I",
+          "type": 3,
+          "color": "green",
+          "number": 6
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmiš[in a fitting manner]AV",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 95,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātamma I",
+          "type": 3,
+          "color": "green",
+          "number": 6
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simtu[appropriate symbol]N",
+          "type": 3,
+          "color": "green",
+          "number": 10
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 96,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātamma I",
+          "type": 3,
+          "color": "green",
+          "number": 6
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simānu[(right) occasion]N",
+          "type": 3,
+          "color": "green",
+          "number": 11
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 97,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātamma I",
+          "type": 3,
+          "color": "green",
+          "number": 6
+        },
+        {
+          "source": "eBL",
+          "lemma": "Simanu I",
+          "type": 3,
+          "color": "green",
+          "number": 12
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 98,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātamma I",
+          "type": 3,
+          "color": "green",
+          "number": 6
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmiš I",
+          "type": 3,
+          "color": "green",
+          "number": 13
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 99,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātamma I",
+          "type": 3,
+          "color": "green",
+          "number": 6
+        },
+        {
+          "source": "eBL",
+          "lemma": "simtu I",
+          "type": 3,
+          "color": "green",
+          "number": 14
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 100,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātamma I",
+          "type": 3,
+          "color": "green",
+          "number": 6
+        },
+        {
+          "source": "eBL",
+          "lemma": "simānu I",
+          "type": 3,
+          "color": "green",
+          "number": 15
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 101,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātamma I",
+          "type": 3,
+          "color": "green",
+          "number": 6
+        },
+        {
+          "source": "eBL",
+          "lemma": "usmu I",
+          "type": 3,
+          "color": "green",
+          "number": 16
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 102,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātamma I",
+          "type": 3,
+          "color": "green",
+          "number": 6
+        },
+        {
+          "source": "eBL",
+          "lemma": "wussumu I",
+          "type": 3,
+          "color": "green",
+          "number": 17
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 103,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātišam I",
+          "type": 3,
+          "color": "green",
+          "number": 7
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasmu[fitting]AJ",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 104,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātišam I",
+          "type": 3,
+          "color": "green",
+          "number": 7
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasāmu[be(come) fitting]V",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 105,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātišam I",
+          "type": 3,
+          "color": "green",
+          "number": 7
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmu I",
+          "type": 1,
+          "color": "black",
+          "number": 3
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 106,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātišam I",
+          "type": 3,
+          "color": "green",
+          "number": 7
+        },
+        {
+          "source": "eBL",
+          "lemma": "asāmu I",
+          "type": 1,
+          "color": "black",
+          "number": 4
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 107,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātišam I",
+          "type": 3,
+          "color": "green",
+          "number": 7
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmu[fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 5
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 108,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātišam I",
+          "type": 3,
+          "color": "green",
+          "number": 7
+        },
+        {
+          "source": "Oracc",
+          "lemma": "šūsumu[very fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 6
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 109,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātišam I",
+          "type": 3,
+          "color": "green",
+          "number": 7
+        },
+        {
+          "source": "eBL",
+          "lemma": "šūsumu I",
+          "type": 2,
+          "color": "blue",
+          "number": 7
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 110,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātišam I",
+          "type": 3,
+          "color": "green",
+          "number": 7
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmatti[appropriate]AJ",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 111,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātišam I",
+          "type": 3,
+          "color": "green",
+          "number": 7
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmiš[in a fitting manner]AV",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 112,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātišam I",
+          "type": 3,
+          "color": "green",
+          "number": 7
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simtu[appropriate symbol]N",
+          "type": 3,
+          "color": "green",
+          "number": 10
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 113,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātišam I",
+          "type": 3,
+          "color": "green",
+          "number": 7
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simānu[(right) occasion]N",
+          "type": 3,
+          "color": "green",
+          "number": 11
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 114,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātišam I",
+          "type": 3,
+          "color": "green",
+          "number": 7
+        },
+        {
+          "source": "eBL",
+          "lemma": "Simanu I",
+          "type": 3,
+          "color": "green",
+          "number": 12
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 115,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātišam I",
+          "type": 3,
+          "color": "green",
+          "number": 7
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmiš I",
+          "type": 3,
+          "color": "green",
+          "number": 13
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 116,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātišam I",
+          "type": 3,
+          "color": "green",
+          "number": 7
+        },
+        {
+          "source": "eBL",
+          "lemma": "simtu I",
+          "type": 3,
+          "color": "green",
+          "number": 14
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 117,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātišam I",
+          "type": 3,
+          "color": "green",
+          "number": 7
+        },
+        {
+          "source": "eBL",
+          "lemma": "simānu I",
+          "type": 3,
+          "color": "green",
+          "number": 15
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 118,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātišam I",
+          "type": 3,
+          "color": "green",
+          "number": 7
+        },
+        {
+          "source": "eBL",
+          "lemma": "usmu I",
+          "type": 3,
+          "color": "green",
+          "number": 16
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 119,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātišam I",
+          "type": 3,
+          "color": "green",
+          "number": 7
+        },
+        {
+          "source": "eBL",
+          "lemma": "wussumu I",
+          "type": 3,
+          "color": "green",
+          "number": 17
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 120,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātīma I",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasmu[fitting]AJ",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 121,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātīma I",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasāmu[be(come) fitting]V",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 122,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātīma I",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmu I",
+          "type": 1,
+          "color": "black",
+          "number": 3
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 123,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātīma I",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        },
+        {
+          "source": "eBL",
+          "lemma": "asāmu I",
+          "type": 1,
+          "color": "black",
+          "number": 4
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 124,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātīma I",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmu[fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 5
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 125,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātīma I",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        },
+        {
+          "source": "Oracc",
+          "lemma": "šūsumu[very fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 6
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 126,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātīma I",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        },
+        {
+          "source": "eBL",
+          "lemma": "šūsumu I",
+          "type": 2,
+          "color": "blue",
+          "number": 7
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 127,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātīma I",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmatti[appropriate]AJ",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 128,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātīma I",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmiš[in a fitting manner]AV",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 129,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātīma I",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simtu[appropriate symbol]N",
+          "type": 3,
+          "color": "green",
+          "number": 10
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 130,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātīma I",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simānu[(right) occasion]N",
+          "type": 3,
+          "color": "green",
+          "number": 11
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 131,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātīma I",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        },
+        {
+          "source": "eBL",
+          "lemma": "Simanu I",
+          "type": 3,
+          "color": "green",
+          "number": 12
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 132,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātīma I",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmiš I",
+          "type": 3,
+          "color": "green",
+          "number": 13
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 133,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātīma I",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        },
+        {
+          "source": "eBL",
+          "lemma": "simtu I",
+          "type": 3,
+          "color": "green",
+          "number": 14
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 134,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātīma I",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        },
+        {
+          "source": "eBL",
+          "lemma": "simānu I",
+          "type": 3,
+          "color": "green",
+          "number": 15
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 135,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātīma I",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        },
+        {
+          "source": "eBL",
+          "lemma": "usmu I",
+          "type": 3,
+          "color": "green",
+          "number": 16
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 136,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "qātīma I",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        },
+        {
+          "source": "eBL",
+          "lemma": "wussumu I",
+          "type": 3,
+          "color": "green",
+          "number": 17
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 137,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "šinqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasmu[fitting]AJ",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 138,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "šinqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasāmu[be(come) fitting]V",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 139,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "šinqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmu I",
+          "type": 1,
+          "color": "black",
+          "number": 3
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 140,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "šinqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        },
+        {
+          "source": "eBL",
+          "lemma": "asāmu I",
+          "type": 1,
+          "color": "black",
+          "number": 4
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 141,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "šinqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmu[fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 5
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 142,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "šinqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        },
+        {
+          "source": "Oracc",
+          "lemma": "šūsumu[very fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 6
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 143,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "šinqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        },
+        {
+          "source": "eBL",
+          "lemma": "šūsumu I",
+          "type": 2,
+          "color": "blue",
+          "number": 7
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 144,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "šinqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmatti[appropriate]AJ",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 145,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "šinqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmiš[in a fitting manner]AV",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 146,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "šinqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simtu[appropriate symbol]N",
+          "type": 3,
+          "color": "green",
+          "number": 10
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 147,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "šinqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simānu[(right) occasion]N",
+          "type": 3,
+          "color": "green",
+          "number": 11
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 148,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "šinqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        },
+        {
+          "source": "eBL",
+          "lemma": "Simanu I",
+          "type": 3,
+          "color": "green",
+          "number": 12
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 149,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "šinqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmiš I",
+          "type": 3,
+          "color": "green",
+          "number": 13
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 150,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "šinqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        },
+        {
+          "source": "eBL",
+          "lemma": "simtu I",
+          "type": 3,
+          "color": "green",
+          "number": 14
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 151,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "šinqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        },
+        {
+          "source": "eBL",
+          "lemma": "simānu I",
+          "type": 3,
+          "color": "green",
+          "number": 15
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 152,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "šinqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        },
+        {
+          "source": "eBL",
+          "lemma": "usmu I",
+          "type": 3,
+          "color": "green",
+          "number": 16
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    },
+    {
+      "id": 153,
+      "candidates": [
+        {
+          "source": "eBL",
+          "lemma": "šinqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        },
+        {
+          "source": "eBL",
+          "lemma": "wussumu I",
+          "type": 3,
+          "color": "green",
+          "number": 17
+        }
+      ],
+      "hit_ids": [],
+      "hit_count": 0
+    }
+  ],
+  "hits": [
+    {
+      "id": "oracc:33583",
+      "dataset": "oracc",
+      "reference": "Q006483, 480",
+      "text": "Q006483",
+      "line": "480",
+      "period": "",
+      "manuscript": "",
+      "manuscript_line": "",
+      "atf": "",
+      "surface_line": "a-na er-bet-ti ša₂-a-ri u₂-ša₂-aṣ-bi-ta SI.GAR-ši-in as-mu as-kup-pi {NA₄}pi-li GAL.MEŠ da-ad₂-me ki-šit-ti ŠU.II-ia ṣe-ru-uš-ši-in",
+      "matches": [
+        {
+          "combination_id": 1,
+          "forms": [
+            [
+              "ŠU.II-ia"
+            ],
+            [
+              "as-mu"
+            ]
+          ]
+        },
+        {
+          "combination_id": 3,
+          "forms": [
+            [
+              "ŠU.II-ia"
+            ],
+            [
+              "as-mu"
+            ]
+          ]
+        },
+        {
+          "combination_id": 18,
+          "forms": [
+            [
+              "ŠU.II-ia"
+            ],
+            [
+              "as-mu"
+            ]
+          ]
+        },
+        {
+          "combination_id": 20,
+          "forms": [
+            [
+              "ŠU.II-ia"
+            ],
+            [
+              "as-mu"
+            ]
+          ]
+        }
+      ],
+      "kwic": [
+        [
+          "Q006483, 480",
+          "a-na er-bet-ti ša₂-a-ri u₂-ša₂-aṣ-bi-ta SI.GAR-ši-in as-mu as-kup-pi {NA₄}pi-li GAL.MEŠ da-ad₂-me ki-šit-ti",
+          "ŠU.II-ia",
+          "ṣe-ru-uš-ši-in"
+        ]
+      ]
+    },
+    {
+      "id": "oracc:50510",
+      "dataset": "oracc",
+      "reference": "Q007605, r 24",
+      "text": "Q007605",
+      "line": "r 24",
+      "period": "",
+      "manuscript": "",
+      "manuscript_line": "",
+      "atf": "",
+      "surface_line": "šal-ši-a-nu AN.ŠAR₂ EN ṣi-i-ru {d}U.GUR qar-rad DINGIR.MEŠ {d}i-šum ša₂ ŠU.II-šu₂ as-ma u₂-tak-ki-lu-ni-ma a-na {KUR}ELAM.MA{KI} iq-bu-u-ni a-la-ku",
+      "matches": [
+        {
+          "combination_id": 1,
+          "forms": [
+            [
+              "ŠU.II-šu₂"
+            ],
+            [
+              "as-ma"
+            ]
+          ]
+        },
+        {
+          "combination_id": 3,
+          "forms": [
+            [
+              "ŠU.II-šu₂"
+            ],
+            [
+              "as-ma"
+            ]
+          ]
+        },
+        {
+          "combination_id": 18,
+          "forms": [
+            [
+              "ŠU.II-šu₂"
+            ],
+            [
+              "as-ma"
+            ]
+          ]
+        },
+        {
+          "combination_id": 20,
+          "forms": [
+            [
+              "ŠU.II-šu₂"
+            ],
+            [
+              "as-ma"
+            ]
+          ]
+        }
+      ],
+      "kwic": [
+        [
+          "Q007605, r 24",
+          "šal-ši-a-nu AN.ŠAR₂ EN ṣi-i-ru {d}U.GUR qar-rad DINGIR.MEŠ {d}i-šum ša₂",
+          "ŠU.II-šu₂",
+          "as-ma u₂-tak-ki-lu-ni-ma a-na {KUR}ELAM.MA{KI} iq-bu-u-ni a-la-ku"
+        ]
+      ]
+    },
+    {
+      "id": "ebl_korpus:8915",
+      "dataset": "ebl_korpus",
+      "reference": "L 1.0.5.0 Standard Babylonian I, 4",
+      "text": "L 1.0.5.0 Standard Babylonian I",
+      "line": "4",
+      "period": "",
+      "manuscript": "",
+      "manuscript_line": "",
+      "atf": "%n īšum | ṭābihu | naʾdu | ša ana našê (|) kakkīšu | ezzūti | qātāšu | asmā",
+      "surface_line": "īšum ṭābihu naʾdu ša ana našê kakkīšu ezzūti qātāšu asmā",
+      "matches": [
+        {
+          "combination_id": 2,
+          "forms": [
+            [
+              "qātāšu"
+            ],
+            [
+              "asmā"
+            ]
+          ]
+        },
+        {
+          "combination_id": 4,
+          "forms": [
+            [
+              "qātāšu"
+            ],
+            [
+              "asmā"
+            ]
+          ]
+        },
+        {
+          "combination_id": 8,
+          "forms": [
+            [
+              "qātāšu"
+            ],
+            [
+              "asmā"
+            ]
+          ]
+        },
+        {
+          "combination_id": 19,
+          "forms": [
+            [
+              "qātāšu"
+            ],
+            [
+              "asmā"
+            ]
+          ]
+        },
+        {
+          "combination_id": 21,
+          "forms": [
+            [
+              "qātāšu"
+            ],
+            [
+              "asmā"
+            ]
+          ]
+        },
+        {
+          "combination_id": 25,
+          "forms": [
+            [
+              "qātāšu"
+            ],
+            [
+              "asmā"
+            ]
+          ]
+        }
+      ],
+      "kwic": [
+        [
+          "L 1.0.5.0 Standard Babylonian I, 4",
+          "īšum ṭābihu naʾdu ša ana našê kakkīšu ezzūti",
+          "qātāšu",
+          "asmā"
+        ]
+      ]
+    },
+    {
+      "id": "ebl_korpus_manuskripte:23265",
+      "dataset": "ebl_korpus_manuskripte",
+      "reference": "Neo-Assyrian, VAT.9162 (ᴬⅠ), 2'",
+      "text": "L 1.0.5.0 Standard Babylonian I",
+      "line": "4",
+      "period": "Neo-Assyrian",
+      "manuscript": "VAT.9162 (ᴬⅠ)",
+      "manuscript_line": "2'",
+      "atf": "[x x x ṭa]-bi-hu na-aʾ-du ša₂ ana na#-še*#-e*# {giš#}TUKUL#-MEŠ-šu₂ ez-zu#-ti# ŠU+MIN-šu₂ as#-ma",
+      "surface_line": "[x x x ṭa]-bi-hu na-aʾ-du ša₂ ana na#-še*#-e*# {giš#}TUKUL#-MEŠ-šu₂ ez-zu#-ti# ŠU+MIN-šu₂ as#-ma",
+      "matches": [
+        {
+          "combination_id": 2,
+          "forms": [
+            [
+              "ŠU+MIN-šu₂"
+            ],
+            [
+              "as#-ma"
+            ]
+          ]
+        },
+        {
+          "combination_id": 4,
+          "forms": [
+            [
+              "ŠU+MIN-šu₂"
+            ],
+            [
+              "as#-ma"
+            ]
+          ]
+        },
+        {
+          "combination_id": 8,
+          "forms": [
+            [
+              "ŠU+MIN-šu₂"
+            ],
+            [
+              "as#-ma"
+            ]
+          ]
+        },
+        {
+          "combination_id": 19,
+          "forms": [
+            [
+              "ŠU+MIN-šu₂"
+            ],
+            [
+              "as#-ma"
+            ]
+          ]
+        },
+        {
+          "combination_id": 21,
+          "forms": [
+            [
+              "ŠU+MIN-šu₂"
+            ],
+            [
+              "as#-ma"
+            ]
+          ]
+        },
+        {
+          "combination_id": 25,
+          "forms": [
+            [
+              "ŠU+MIN-šu₂"
+            ],
+            [
+              "as#-ma"
+            ]
+          ]
+        }
+      ],
+      "kwic": [
+        [
+          "Neo-Assyrian, VAT.9162 (ᴬⅠ), 2'",
+          "[x x x ṭa]-bi-hu na-aʾ-du ša₂ ana na#-še*#-e*# {giš#}TUKUL#-MEŠ-šu₂ ez-zu#-ti#",
+          "ŠU+MIN-šu₂",
+          "as#-ma"
+        ]
+      ]
+    },
+    {
+      "id": "oracc:11908",
+      "dataset": "oracc",
+      "reference": "Q004610, ii 1",
+      "text": "Q004610",
+      "line": "ii 1",
+      "period": "",
+      "manuscript": "",
+      "manuscript_line": "",
+      "atf": "",
+      "surface_line": "{GIŠ}TUKUL {GIŠ}GIDRU {GIŠ}ši-bir-ru si-mat UN.MEŠ ina ŠU-ia u₂-šat-me-hu ina {GIŠ}tukul-ti aš-šur EN GAL-e EN-ia u {d}MAŠ AGA₂ SANGA-ti-ia DU.DU-ku-ma KUR.KUR.MEŠ DU₃-ši-na hur-ša₂-a-ni",
+      "matches": [
+        {
+          "combination_id": 10,
+          "forms": [
+            [
+              "ŠU-ia"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        },
+        {
+          "combination_id": 14,
+          "forms": [
+            [
+              "ŠU-ia"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        },
+        {
+          "combination_id": 27,
+          "forms": [
+            [
+              "ŠU-ia"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        },
+        {
+          "combination_id": 31,
+          "forms": [
+            [
+              "ŠU-ia"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        }
+      ],
+      "kwic": [
+        [
+          "Q004610, ii 1",
+          "{GIŠ}TUKUL {GIŠ}GIDRU {GIŠ}ši-bir-ru si-mat UN.MEŠ ina",
+          "ŠU-ia",
+          "u₂-šat-me-hu ina {GIŠ}tukul-ti aš-šur EN GAL-e EN-ia u {d}MAŠ AGA₂ SANGA-ti-ia DU.DU-ku-ma KUR.KUR.MEŠ DU₃-ši-na hur-ša₂-a-ni"
+        ]
+      ]
+    },
+    {
+      "id": "oracc:30635",
+      "dataset": "oracc",
+      "reference": "Q006524, 76",
+      "text": "Q006524",
+      "line": "76",
+      "period": "",
+      "manuscript": "",
+      "manuscript_line": "",
+      "atf": "",
+      "surface_line": "ša ep-šet qa-ti-ia u₂-nak-kar-u₂-ma bu-un-na-ni-ia u₂-sah-hu-u₂ u₂-ṣu-rat eṣ-ṣi-ru u₂-šam-sa-ku si-ma-te-ia u₂-pa-ša₂-ṭu",
+      "matches": [
+        {
+          "combination_id": 10,
+          "forms": [
+            [
+              "qa-ti-ia"
+            ],
+            [
+              "si-ma-te-ia"
+            ]
+          ]
+        },
+        {
+          "combination_id": 14,
+          "forms": [
+            [
+              "qa-ti-ia"
+            ],
+            [
+              "si-ma-te-ia"
+            ]
+          ]
+        },
+        {
+          "combination_id": 27,
+          "forms": [
+            [
+              "qa-ti-ia"
+            ],
+            [
+              "si-ma-te-ia"
+            ]
+          ]
+        },
+        {
+          "combination_id": 31,
+          "forms": [
+            [
+              "qa-ti-ia"
+            ],
+            [
+              "si-ma-te-ia"
+            ]
+          ]
+        }
+      ],
+      "kwic": [
+        [
+          "Q006524, 76",
+          "ša ep-šet",
+          "qa-ti-ia",
+          "u₂-nak-kar-u₂-ma bu-un-na-ni-ia u₂-sah-hu-u₂ u₂-ṣu-rat eṣ-ṣi-ru u₂-šam-sa-ku si-ma-te-ia u₂-pa-ša₂-ṭu"
+        ]
+      ]
+    },
+    {
+      "id": "oracc:47990",
+      "dataset": "oracc",
+      "reference": "Q003277, r 84",
+      "text": "Q003277",
+      "line": "r 84",
+      "period": "",
+      "manuscript": "",
+      "manuscript_line": "",
+      "atf": "",
+      "surface_line": "a-na aš₂-rat DINGIR.MEŠ GAL.MEŠ EN.MEŠ-ia u ti-iq-ni DINGIR-ti-šu₂-nu ma-aʾ-diš uš-tar-si-ma ŠU.II-šu₂-nu KU₃.MEŠ u₂-šam-li AGA ni-kil-tu₂ si-mat EN-u-ti",
+      "matches": [
+        {
+          "combination_id": 10,
+          "forms": [
+            [
+              "ŠU.II-šu₂-nu"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        },
+        {
+          "combination_id": 14,
+          "forms": [
+            [
+              "ŠU.II-šu₂-nu"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        },
+        {
+          "combination_id": 27,
+          "forms": [
+            [
+              "ŠU.II-šu₂-nu"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        },
+        {
+          "combination_id": 31,
+          "forms": [
+            [
+              "ŠU.II-šu₂-nu"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        }
+      ],
+      "kwic": [
+        [
+          "Q003277, r 84",
+          "a-na aš₂-rat DINGIR.MEŠ GAL.MEŠ EN.MEŠ-ia u ti-iq-ni DINGIR-ti-šu₂-nu ma-aʾ-diš uš-tar-si-ma",
+          "ŠU.II-šu₂-nu",
+          "KU₃.MEŠ u₂-šam-li AGA ni-kil-tu₂ si-mat EN-u-ti"
+        ]
+      ]
+    },
+    {
+      "id": "oracc:51485",
+      "dataset": "oracc",
+      "reference": "Q007542, 16'",
+      "text": "Q007542",
+      "line": "16'",
+      "period": "",
+      "manuscript": "",
+      "manuscript_line": "",
+      "atf": "",
+      "surface_line": "{GIŠ}GIGIR ru-kub EN-ti-šu₂ {GIŠ}GIDRU ṣi-bit ŠU.II-šu₂ {NA₄}KIŠIB si-mat GU₂-šu₂",
+      "matches": [
+        {
+          "combination_id": 10,
+          "forms": [
+            [
+              "ŠU.II-šu₂"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        },
+        {
+          "combination_id": 14,
+          "forms": [
+            [
+              "ŠU.II-šu₂"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        },
+        {
+          "combination_id": 27,
+          "forms": [
+            [
+              "ŠU.II-šu₂"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        },
+        {
+          "combination_id": 31,
+          "forms": [
+            [
+              "ŠU.II-šu₂"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        }
+      ],
+      "kwic": [
+        [
+          "Q007542, 16'",
+          "{GIŠ}GIGIR ru-kub EN-ti-šu₂ {GIŠ}GIDRU ṣi-bit",
+          "ŠU.II-šu₂",
+          "{NA₄}KIŠIB si-mat GU₂-šu₂"
+        ]
+      ]
+    },
+    {
+      "id": "oracc:57195",
+      "dataset": "oracc",
+      "reference": "Q003708, v 11",
+      "text": "Q003708",
+      "line": "v 11",
+      "period": "",
+      "manuscript": "",
+      "manuscript_line": "",
+      "atf": "",
+      "surface_line": "si-ma-nu-u mim-ma e-peš ME₃ si-mat qa-ti-šu₂",
+      "matches": [
+        {
+          "combination_id": 10,
+          "forms": [
+            [
+              "qa-ti-šu₂"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        },
+        {
+          "combination_id": 14,
+          "forms": [
+            [
+              "qa-ti-šu₂"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        },
+        {
+          "combination_id": 27,
+          "forms": [
+            [
+              "qa-ti-šu₂"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        },
+        {
+          "combination_id": 31,
+          "forms": [
+            [
+              "qa-ti-šu₂"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        }
+      ],
+      "kwic": [
+        [
+          "Q003708, v 11",
+          "si-ma-nu-u mim-ma e-peš ME₃ si-mat",
+          "qa-ti-šu₂",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "oracc:57752",
+      "dataset": "oracc",
+      "reference": "Q007563, o 3'",
+      "text": "Q007563",
+      "line": "o 3'",
+      "period": "",
+      "manuscript": "",
+      "manuscript_line": "",
+      "atf": "",
+      "surface_line": "x e-peš si-ma-a-ti-šu₂-nu MAH.MEŠ u₂-mal-la-a ŠU.II-u-a",
+      "matches": [
+        {
+          "combination_id": 10,
+          "forms": [
+            [
+              "ŠU.II-u-a"
+            ],
+            [
+              "si-ma-a-ti-šu₂-nu"
+            ]
+          ]
+        },
+        {
+          "combination_id": 14,
+          "forms": [
+            [
+              "ŠU.II-u-a"
+            ],
+            [
+              "si-ma-a-ti-šu₂-nu"
+            ]
+          ]
+        },
+        {
+          "combination_id": 27,
+          "forms": [
+            [
+              "ŠU.II-u-a"
+            ],
+            [
+              "si-ma-a-ti-šu₂-nu"
+            ]
+          ]
+        },
+        {
+          "combination_id": 31,
+          "forms": [
+            [
+              "ŠU.II-u-a"
+            ],
+            [
+              "si-ma-a-ti-šu₂-nu"
+            ]
+          ]
+        }
+      ],
+      "kwic": [
+        [
+          "Q007563, o 3'",
+          "x e-peš si-ma-a-ti-šu₂-nu MAH.MEŠ u₂-mal-la-a",
+          "ŠU.II-u-a",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "oracc:59985",
+      "dataset": "oracc",
+      "reference": "Q003710, vi 18",
+      "text": "Q003710",
+      "line": "vi 18",
+      "period": "",
+      "manuscript": "",
+      "manuscript_line": "",
+      "atf": "",
+      "surface_line": "mim-ma e-peš ME₃ si-mat ŠU.II-šu₂",
+      "matches": [
+        {
+          "combination_id": 10,
+          "forms": [
+            [
+              "ŠU.II-šu₂"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        },
+        {
+          "combination_id": 14,
+          "forms": [
+            [
+              "ŠU.II-šu₂"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        },
+        {
+          "combination_id": 27,
+          "forms": [
+            [
+              "ŠU.II-šu₂"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        },
+        {
+          "combination_id": 31,
+          "forms": [
+            [
+              "ŠU.II-šu₂"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        }
+      ],
+      "kwic": [
+        [
+          "Q003710, vi 18",
+          "mim-ma e-peš ME₃ si-mat",
+          "ŠU.II-šu₂",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "oracc:60689",
+      "dataset": "oracc",
+      "reference": "Q003728, 4",
+      "text": "Q003728",
+      "line": "4",
+      "period": "",
+      "manuscript": "",
+      "manuscript_line": "",
+      "atf": "",
+      "surface_line": "{GIŠ}PAN si-mat A₂.II-šu ik-si-ma ŠU.II ra-ma-ni-šu₂",
+      "matches": [
+        {
+          "combination_id": 10,
+          "forms": [
+            [
+              "ŠU.II"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        },
+        {
+          "combination_id": 14,
+          "forms": [
+            [
+              "ŠU.II"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        },
+        {
+          "combination_id": 27,
+          "forms": [
+            [
+              "ŠU.II"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        },
+        {
+          "combination_id": 31,
+          "forms": [
+            [
+              "ŠU.II"
+            ],
+            [
+              "si-mat"
+            ]
+          ]
+        }
+      ],
+      "kwic": [
+        [
+          "Q003728, 4",
+          "{GIŠ}PAN si-mat A₂.II-šu ik-si-ma",
+          "ŠU.II",
+          "ra-ma-ni-šu₂"
+        ]
+      ]
+    },
+    {
+      "id": "oracc:36278",
+      "dataset": "oracc",
+      "reference": "Q003496, vi 12",
+      "text": "Q003496",
+      "line": "vi 12",
+      "period": "",
+      "manuscript": "",
+      "manuscript_line": "",
+      "atf": "",
+      "surface_line": "qiš-še-e si-ma-ni u₂-na-kis qa-ti-šu₂-un",
+      "matches": [
+        {
+          "combination_id": 11,
+          "forms": [
+            [
+              "qa-ti-šu₂-un"
+            ],
+            [
+              "si-ma-ni"
+            ]
+          ]
+        },
+        {
+          "combination_id": 15,
+          "forms": [
+            [
+              "qa-ti-šu₂-un"
+            ],
+            [
+              "si-ma-ni"
+            ]
+          ]
+        },
+        {
+          "combination_id": 28,
+          "forms": [
+            [
+              "qa-ti-šu₂-un"
+            ],
+            [
+              "si-ma-ni"
+            ]
+          ]
+        },
+        {
+          "combination_id": 32,
+          "forms": [
+            [
+              "qa-ti-šu₂-un"
+            ],
+            [
+              "si-ma-ni"
+            ]
+          ]
+        }
+      ],
+      "kwic": [
+        [
+          "Q003496, vi 12",
+          "qiš-še-e si-ma-ni u₂-na-kis",
+          "qa-ti-šu₂-un",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "oracc:36467",
+      "dataset": "oracc",
+      "reference": "Q004035, 93",
+      "text": "Q004035",
+      "line": "93",
+      "period": "",
+      "manuscript": "",
+      "manuscript_line": "",
+      "atf": "",
+      "surface_line": "bal-ta-šu₂-un a-bu-ut ki-ma bi-ni qiš-še-e si-ma-ni u₂-na-kis qa-ti-šu₂-un HAR.MEŠ as-pi KU₃.GI KI.SAG",
+      "matches": [
+        {
+          "combination_id": 11,
+          "forms": [
+            [
+              "qa-ti-šu₂-un"
+            ],
+            [
+              "si-ma-ni"
+            ]
+          ]
+        },
+        {
+          "combination_id": 15,
+          "forms": [
+            [
+              "qa-ti-šu₂-un"
+            ],
+            [
+              "si-ma-ni"
+            ]
+          ]
+        },
+        {
+          "combination_id": 28,
+          "forms": [
+            [
+              "qa-ti-šu₂-un"
+            ],
+            [
+              "si-ma-ni"
+            ]
+          ]
+        },
+        {
+          "combination_id": 32,
+          "forms": [
+            [
+              "qa-ti-šu₂-un"
+            ],
+            [
+              "si-ma-ni"
+            ]
+          ]
+        }
+      ],
+      "kwic": [
+        [
+          "Q004035, 93",
+          "bal-ta-šu₂-un a-bu-ut ki-ma bi-ni qiš-še-e si-ma-ni u₂-na-kis",
+          "qa-ti-šu₂-un",
+          "HAR.MEŠ as-pi KU₃.GI KI.SAG"
+        ]
+      ]
+    },
+    {
+      "id": "oracc:37072",
+      "dataset": "oracc",
+      "reference": "Q003497, vi 9",
+      "text": "Q003497",
+      "line": "vi 9",
+      "period": "",
+      "manuscript": "",
+      "manuscript_line": "",
+      "atf": "",
+      "surface_line": "ki-ma bi-ni qiš-še-e si-ma-ni u₂-na-kis qa-ti-šu₂-un",
+      "matches": [
+        {
+          "combination_id": 11,
+          "forms": [
+            [
+              "qa-ti-šu₂-un"
+            ],
+            [
+              "si-ma-ni"
+            ]
+          ]
+        },
+        {
+          "combination_id": 15,
+          "forms": [
+            [
+              "qa-ti-šu₂-un"
+            ],
+            [
+              "si-ma-ni"
+            ]
+          ]
+        },
+        {
+          "combination_id": 28,
+          "forms": [
+            [
+              "qa-ti-šu₂-un"
+            ],
+            [
+              "si-ma-ni"
+            ]
+          ]
+        },
+        {
+          "combination_id": 32,
+          "forms": [
+            [
+              "qa-ti-šu₂-un"
+            ],
+            [
+              "si-ma-ni"
+            ]
+          ]
+        }
+      ],
+      "kwic": [
+        [
+          "Q003497, vi 9",
+          "ki-ma bi-ni qiš-še-e si-ma-ni u₂-na-kis",
+          "qa-ti-šu₂-un",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "oracc:38604",
+      "dataset": "oracc",
+      "reference": "Q003492, vi 3'",
+      "text": "Q003492",
+      "line": "vi 3'",
+      "period": "",
+      "manuscript": "",
+      "manuscript_line": "",
+      "atf": "",
+      "surface_line": "si-ma-ni u₂-na-kis qa-ti-šu₂-un",
+      "matches": [
+        {
+          "combination_id": 11,
+          "forms": [
+            [
+              "qa-ti-šu₂-un"
+            ],
+            [
+              "si-ma-ni"
+            ]
+          ]
+        },
+        {
+          "combination_id": 15,
+          "forms": [
+            [
+              "qa-ti-šu₂-un"
+            ],
+            [
+              "si-ma-ni"
+            ]
+          ]
+        },
+        {
+          "combination_id": 28,
+          "forms": [
+            [
+              "qa-ti-šu₂-un"
+            ],
+            [
+              "si-ma-ni"
+            ]
+          ]
+        },
+        {
+          "combination_id": 32,
+          "forms": [
+            [
+              "qa-ti-šu₂-un"
+            ],
+            [
+              "si-ma-ni"
+            ]
+          ]
+        }
+      ],
+      "kwic": [
+        [
+          "Q003492, vi 3'",
+          "si-ma-ni u₂-na-kis",
+          "qa-ti-šu₂-un",
+          ""
+        ]
+      ]
+    }
+  ],
+  "words": [
+    {
+      "query": "qaatu",
+      "input_analysis": {
+        "submitted": [
+          "qaatu",
+          "qātu"
+        ],
+        "analyses": [
+          "qātu+N=Fem+Sg+Nom"
+        ],
+        "lemmas": {
+          "qātu": [
+            "qātu+N=Fem+Sg+Nom"
+          ]
+        }
+      },
+      "direct_queries": [
+        "qaatu",
+        "qātu"
+      ],
+      "type1_candidates": [
+        {
+          "source": "Oracc",
+          "id": "qatû[come to an end]V",
+          "name": "qatû[come to an end]V",
+          "fst_lemmas": [],
+          "matched_by": [
+            "direct"
+          ]
+        },
+        {
+          "source": "Oracc",
+          "id": "qatû[ended]AJ",
+          "name": "qatû[ended]AJ",
+          "fst_lemmas": [],
+          "matched_by": [
+            "direct"
+          ]
+        },
+        {
+          "source": "Oracc",
+          "id": "qatû[finish]V",
+          "name": "qatû[finish]V",
+          "fst_lemmas": [],
+          "matched_by": [
+            "direct"
+          ]
+        },
+        {
+          "source": "Oracc",
+          "id": "qatû[finished]AJ",
+          "name": "qatû[finished]AJ",
+          "fst_lemmas": [],
+          "matched_by": [
+            "direct"
+          ]
+        },
+        {
+          "source": "Oracc",
+          "id": "qaṭû[come up]V",
+          "name": "qaṭû[come up]V",
+          "fst_lemmas": [],
+          "matched_by": [
+            "direct"
+          ]
+        },
+        {
+          "source": "Oracc",
+          "id": "qātu[hand]N",
+          "name": "qātu[hand]N",
+          "fst_lemmas": [
+            "qātu"
+          ],
+          "matched_by": [
+            "direct",
+            "FST"
+          ]
+        },
+        {
+          "source": "eBL",
+          "id": "qatû I",
+          "name": "qatû I",
+          "upward": false,
+          "path": [
+            "qatû I"
+          ],
+          "fst_lemmas": [],
+          "matched_by": [
+            "direct"
+          ]
+        },
+        {
+          "source": "eBL",
+          "id": "qatû II",
+          "name": "qatû II",
+          "upward": false,
+          "path": [
+            "qatû II"
+          ],
+          "fst_lemmas": [],
+          "matched_by": [
+            "direct"
+          ]
+        },
+        {
+          "source": "eBL",
+          "id": "qaṭû I",
+          "name": "qaṭû I",
+          "upward": false,
+          "path": [
+            "qaṭû I"
+          ],
+          "fst_lemmas": [],
+          "matched_by": [
+            "direct"
+          ]
+        },
+        {
+          "source": "eBL",
+          "id": "qātu I",
+          "name": "qātu I",
+          "upward": false,
+          "path": [
+            "qātu I"
+          ],
+          "fst_lemmas": [
+            "qātu"
+          ],
+          "matched_by": [
+            "direct",
+            "FST"
+          ]
+        },
+        {
+          "source": "eBL",
+          "id": "qāṭû I",
+          "name": "qāṭû I",
+          "upward": false,
+          "path": [
+            "qāṭû I"
+          ],
+          "fst_lemmas": [],
+          "matched_by": [
+            "direct"
+          ]
+        }
+      ],
+      "final": [
+        {
+          "source": "Oracc",
+          "lemma": "qātu[hand]N",
+          "type": 1,
+          "color": "black"
+        },
+        {
+          "source": "eBL",
+          "lemma": "qātu I",
+          "type": 1,
+          "color": "black"
+        },
+        {
+          "source": "Oracc",
+          "lemma": "izqātu[fetters]N",
+          "type": 3,
+          "color": "green"
+        },
+        {
+          "source": "eBL",
+          "lemma": "izqātu I",
+          "type": 3,
+          "color": "green"
+        },
+        {
+          "source": "eBL",
+          "lemma": "qātam I",
+          "type": 3,
+          "color": "green"
+        },
+        {
+          "source": "eBL",
+          "lemma": "qātamma I",
+          "type": 3,
+          "color": "green"
+        },
+        {
+          "source": "eBL",
+          "lemma": "qātišam I",
+          "type": 3,
+          "color": "green"
+        },
+        {
+          "source": "eBL",
+          "lemma": "qātīma I",
+          "type": 3,
+          "color": "green"
+        },
+        {
+          "source": "eBL",
+          "lemma": "šinqātu I",
+          "type": 3,
+          "color": "green"
+        }
+      ],
+      "selected": [
+        {
+          "source": "Oracc",
+          "id": "qātu[hand]N",
+          "name": "qātu[hand]N",
+          "fst_lemmas": [
+            "qātu"
+          ],
+          "matched_by": [
+            "direct",
+            "FST"
+          ]
+        },
+        {
+          "source": "eBL",
+          "id": "qātu I",
+          "name": "qātu I",
+          "upward": false,
+          "path": [
+            "qātu I"
+          ],
+          "fst_lemmas": [
+            "qātu"
+          ],
+          "matched_by": [
+            "direct",
+            "FST"
+          ]
+        }
+      ],
+      "type2": {
+        "Oracc": {},
+        "eBL": {}
+      },
+      "type3": {
+        "Oracc": {
+          "izqātu[fetters]N": [
+            {
+              "ebl": "izqātu I",
+              "basis": "explicit eBL oraccWords + existing Oracc citation"
+            }
+          ]
+        },
+        "eBL": {
+          "izqātu I": [
+            {
+              "seed": "qātu I",
+              "relation": "child"
+            }
+          ],
+          "qātam I": [
+            {
+              "seed": "qātu I",
+              "relation": "child"
+            }
+          ],
+          "qātamma I": [
+            {
+              "seed": "qātu I",
+              "relation": "child"
+            }
+          ],
+          "qātišam I": [
+            {
+              "seed": "qātu I",
+              "relation": "child"
+            }
+          ],
+          "qātīma I": [
+            {
+              "seed": "qātu I",
+              "relation": "child"
+            }
+          ],
+          "šinqātu I": [
+            {
+              "seed": "qātu I",
+              "relation": "child"
+            }
+          ]
+        }
+      },
+      "fst_diagnostics": [
+        {
+          "source": "Oracc",
+          "seed": "qātu[hand]N",
+          "attempted_analyses": 324,
+          "successful_analyses": 0,
+          "generated": 0
+        },
+        {
+          "source": "eBL",
+          "seed": "qātu I",
+          "attempted_analyses": 2592,
+          "successful_analyses": 0,
+          "generated": 0
+        }
+      ],
+      "fst_inventory": {
+        "rule_patterns": 324
+      },
+      "search_selected": [
+        {
+          "source": "Oracc",
+          "lemma": "qātu[hand]N",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        },
+        {
+          "source": "eBL",
+          "lemma": "qātu I",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        },
+        {
+          "source": "Oracc",
+          "lemma": "izqātu[fetters]N",
+          "type": 3,
+          "color": "green",
+          "number": 3
+        },
+        {
+          "source": "eBL",
+          "lemma": "izqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 4
+        },
+        {
+          "source": "eBL",
+          "lemma": "qātam I",
+          "type": 3,
+          "color": "green",
+          "number": 5
+        },
+        {
+          "source": "eBL",
+          "lemma": "qātamma I",
+          "type": 3,
+          "color": "green",
+          "number": 6
+        },
+        {
+          "source": "eBL",
+          "lemma": "qātišam I",
+          "type": 3,
+          "color": "green",
+          "number": 7
+        },
+        {
+          "source": "eBL",
+          "lemma": "qātīma I",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        },
+        {
+          "source": "eBL",
+          "lemma": "šinqātu I",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        }
+      ]
+    },
+    {
+      "query": "wasmu",
+      "input_analysis": {
+        "submitted": [
+          "wasmu"
+        ],
+        "analyses": [
+          "wasāmu+V+G+Stat=3Sg=Masc",
+          "wasāmu+V+G+Stat=3Sg=Masc+Subjunct",
+          "wasāmu+V+G+Stat=3Sg=Masc+Subjunct+Vent",
+          "wasāmu+V+G+Stat=3Sg=Masc+Vent"
+        ],
+        "lemmas": {
+          "wasāmu": [
+            "wasāmu+V+G+Stat=3Sg=Masc",
+            "wasāmu+V+G+Stat=3Sg=Masc+Subjunct",
+            "wasāmu+V+G+Stat=3Sg=Masc+Subjunct+Vent",
+            "wasāmu+V+G+Stat=3Sg=Masc+Vent"
+          ]
+        }
+      },
+      "direct_queries": [
+        "wasmu"
+      ],
+      "type1_candidates": [
+        {
+          "source": "Oracc",
+          "id": "wasmu[fitting]AJ",
+          "name": "wasmu[fitting]AJ",
+          "fst_lemmas": [],
+          "matched_by": [
+            "direct"
+          ]
+        },
+        {
+          "source": "Oracc",
+          "id": "wasāmu[be(come) fitting]V",
+          "name": "wasāmu[be(come) fitting]V",
+          "fst_lemmas": [
+            "wasāmu"
+          ],
+          "matched_by": [
+            "FST"
+          ]
+        },
+        {
+          "source": "eBL",
+          "id": "asmu I",
+          "name": "asmu I",
+          "upward": false,
+          "path": [
+            "asmu I"
+          ],
+          "fst_lemmas": [],
+          "matched_by": [
+            "direct"
+          ]
+        },
+        {
+          "source": "eBL",
+          "id": "asāmu I",
+          "name": "asāmu I",
+          "upward": false,
+          "path": [
+            "asāmu I"
+          ],
+          "fst_lemmas": [
+            "wasāmu"
+          ],
+          "matched_by": [
+            "direct",
+            "FST"
+          ]
+        }
+      ],
+      "final": [
+        {
+          "source": "Oracc",
+          "lemma": "wasmu[fitting]AJ",
+          "type": 1,
+          "color": "black"
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasāmu[be(come) fitting]V",
+          "type": 1,
+          "color": "black"
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmu I",
+          "type": 1,
+          "color": "black"
+        },
+        {
+          "source": "eBL",
+          "lemma": "asāmu I",
+          "type": 1,
+          "color": "black"
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmu[fitting]AJ",
+          "type": 2,
+          "color": "blue"
+        },
+        {
+          "source": "Oracc",
+          "lemma": "šūsumu[very fitting]AJ",
+          "type": 2,
+          "color": "blue"
+        },
+        {
+          "source": "eBL",
+          "lemma": "šūsumu I",
+          "type": 2,
+          "color": "blue"
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmatti[appropriate]AJ",
+          "type": 3,
+          "color": "green"
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmiš[in a fitting manner]AV",
+          "type": 3,
+          "color": "green"
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simtu[appropriate symbol]N",
+          "type": 3,
+          "color": "green"
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simānu[(right) occasion]N",
+          "type": 3,
+          "color": "green"
+        },
+        {
+          "source": "eBL",
+          "lemma": "Simanu I",
+          "type": 3,
+          "color": "green"
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmiš I",
+          "type": 3,
+          "color": "green"
+        },
+        {
+          "source": "eBL",
+          "lemma": "simtu I",
+          "type": 3,
+          "color": "green"
+        },
+        {
+          "source": "eBL",
+          "lemma": "simānu I",
+          "type": 3,
+          "color": "green"
+        },
+        {
+          "source": "eBL",
+          "lemma": "usmu I",
+          "type": 3,
+          "color": "green"
+        },
+        {
+          "source": "eBL",
+          "lemma": "wussumu I",
+          "type": 3,
+          "color": "green"
+        }
+      ],
+      "selected": [
+        {
+          "source": "Oracc",
+          "id": "wasmu[fitting]AJ",
+          "name": "wasmu[fitting]AJ",
+          "fst_lemmas": [],
+          "matched_by": [
+            "direct"
+          ]
+        },
+        {
+          "source": "Oracc",
+          "id": "wasāmu[be(come) fitting]V",
+          "name": "wasāmu[be(come) fitting]V",
+          "fst_lemmas": [
+            "wasāmu"
+          ],
+          "matched_by": [
+            "FST"
+          ]
+        },
+        {
+          "source": "eBL",
+          "id": "asmu I",
+          "name": "asmu I",
+          "upward": false,
+          "path": [
+            "asmu I"
+          ],
+          "fst_lemmas": [],
+          "matched_by": [
+            "direct"
+          ]
+        },
+        {
+          "source": "eBL",
+          "id": "asāmu I",
+          "name": "asāmu I",
+          "upward": false,
+          "path": [
+            "asāmu I"
+          ],
+          "fst_lemmas": [
+            "wasāmu"
+          ],
+          "matched_by": [
+            "direct",
+            "FST"
+          ]
+        }
+      ],
+      "type2": {
+        "Oracc": {
+          "asmu[fitting]AJ": [
+            {
+              "seed": "wasāmu[be(come) fitting]V",
+              "generated": "asmu"
+            }
+          ],
+          "wasāmu[be(come) fitting]V": [
+            {
+              "seed": "wasāmu[be(come) fitting]V",
+              "generated": "wasāmu"
+            }
+          ],
+          "šūsumu[very fitting]AJ": [
+            {
+              "seed": "wasāmu[be(come) fitting]V",
+              "generated": "šūsumu"
+            }
+          ]
+        },
+        "eBL": {
+          "asmu I": [
+            {
+              "seed": "asāmu I",
+              "generated": "asmu",
+              "derived_reference": "wasmu I"
+            },
+            {
+              "seed": "asāmu I",
+              "generated": "asmum",
+              "derived_reference": "wasmu I"
+            }
+          ],
+          "šūsumu I": [
+            {
+              "seed": "asāmu I",
+              "generated": "šūsumu",
+              "derived_reference": "šūsumu I"
+            }
+          ]
+        }
+      },
+      "type3": {
+        "Oracc": {
+          "asmatti[appropriate]AJ": [
+            {
+              "ebl": "asāmu I",
+              "basis": "explicit eBL oraccWords + existing Oracc citation"
+            }
+          ],
+          "wasāmu[be(come) fitting]V": [
+            {
+              "ebl": "asāmu I",
+              "basis": "explicit eBL oraccWords + existing Oracc citation"
+            }
+          ],
+          "asmiš[in a fitting manner]AV": [
+            {
+              "ebl": "asmiš I",
+              "basis": "explicit eBL oraccWords + existing Oracc citation"
+            }
+          ],
+          "wasmu[fitting]AJ": [
+            {
+              "ebl": "asmu I",
+              "basis": "explicit eBL oraccWords + existing Oracc citation"
+            }
+          ],
+          "simtu[appropriate symbol]N": [
+            {
+              "ebl": "simtu I",
+              "basis": "explicit eBL oraccWords + existing Oracc citation"
+            }
+          ],
+          "simānu[(right) occasion]N": [
+            {
+              "ebl": "simānu I",
+              "basis": "explicit eBL oraccWords + existing Oracc citation"
+            }
+          ],
+          "šūsumu[very fitting]AJ": [
+            {
+              "ebl": "šūsumu I",
+              "basis": "explicit eBL oraccWords + existing Oracc citation"
+            }
+          ]
+        },
+        "eBL": {
+          "asāmu I": [
+            {
+              "seed": "asmu I",
+              "relation": "parent"
+            },
+            {
+              "seed": "šūsumu I",
+              "relation": "parent"
+            }
+          ],
+          "asmiš I": [
+            {
+              "seed": "asmu I",
+              "relation": "child"
+            },
+            {
+              "seed": "asāmu I",
+              "relation": "child"
+            }
+          ],
+          "Simanu I": [
+            {
+              "seed": "asāmu I",
+              "relation": "child"
+            }
+          ],
+          "asmu I": [
+            {
+              "seed": "asāmu I",
+              "relation": "child"
+            }
+          ],
+          "simtu I": [
+            {
+              "seed": "asāmu I",
+              "relation": "child"
+            }
+          ],
+          "simānu I": [
+            {
+              "seed": "asāmu I",
+              "relation": "child"
+            }
+          ],
+          "usmu I": [
+            {
+              "seed": "asāmu I",
+              "relation": "child"
+            }
+          ],
+          "wussumu I": [
+            {
+              "seed": "asāmu I",
+              "relation": "child"
+            }
+          ],
+          "šūsumu I": [
+            {
+              "seed": "asāmu I",
+              "relation": "child"
+            }
+          ]
+        }
+      },
+      "fst_diagnostics": [
+        {
+          "source": "Oracc",
+          "seed": "wasmu[fitting]AJ",
+          "attempted_analyses": 324,
+          "successful_analyses": 0,
+          "generated": 0
+        },
+        {
+          "source": "Oracc",
+          "seed": "wasāmu[be(come) fitting]V",
+          "attempted_analyses": 324,
+          "successful_analyses": 84,
+          "generated": 1188
+        },
+        {
+          "source": "eBL",
+          "seed": "asmu I",
+          "attempted_analyses": 648,
+          "successful_analyses": 0,
+          "generated": 0
+        },
+        {
+          "source": "eBL",
+          "seed": "asāmu I",
+          "attempted_analyses": 972,
+          "successful_analyses": 84,
+          "generated": 1188
+        }
+      ],
+      "fst_inventory": {
+        "rule_patterns": 324
+      },
+      "search_selected": [
+        {
+          "source": "Oracc",
+          "lemma": "wasmu[fitting]AJ",
+          "type": 1,
+          "color": "black",
+          "number": 1
+        },
+        {
+          "source": "Oracc",
+          "lemma": "wasāmu[be(come) fitting]V",
+          "type": 1,
+          "color": "black",
+          "number": 2
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmu I",
+          "type": 1,
+          "color": "black",
+          "number": 3
+        },
+        {
+          "source": "eBL",
+          "lemma": "asāmu I",
+          "type": 1,
+          "color": "black",
+          "number": 4
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmu[fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 5
+        },
+        {
+          "source": "Oracc",
+          "lemma": "šūsumu[very fitting]AJ",
+          "type": 2,
+          "color": "blue",
+          "number": 6
+        },
+        {
+          "source": "eBL",
+          "lemma": "šūsumu I",
+          "type": 2,
+          "color": "blue",
+          "number": 7
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmatti[appropriate]AJ",
+          "type": 3,
+          "color": "green",
+          "number": 8
+        },
+        {
+          "source": "Oracc",
+          "lemma": "asmiš[in a fitting manner]AV",
+          "type": 3,
+          "color": "green",
+          "number": 9
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simtu[appropriate symbol]N",
+          "type": 3,
+          "color": "green",
+          "number": 10
+        },
+        {
+          "source": "Oracc",
+          "lemma": "simānu[(right) occasion]N",
+          "type": 3,
+          "color": "green",
+          "number": 11
+        },
+        {
+          "source": "eBL",
+          "lemma": "Simanu I",
+          "type": 3,
+          "color": "green",
+          "number": 12
+        },
+        {
+          "source": "eBL",
+          "lemma": "asmiš I",
+          "type": 3,
+          "color": "green",
+          "number": 13
+        },
+        {
+          "source": "eBL",
+          "lemma": "simtu I",
+          "type": 3,
+          "color": "green",
+          "number": 14
+        },
+        {
+          "source": "eBL",
+          "lemma": "simānu I",
+          "type": 3,
+          "color": "green",
+          "number": 15
+        },
+        {
+          "source": "eBL",
+          "lemma": "usmu I",
+          "type": 3,
+          "color": "green",
+          "number": 16
+        },
+        {
+          "source": "eBL",
+          "lemma": "wussumu I",
+          "type": 3,
+          "color": "green",
+          "number": 17
+        }
+      ]
+    }
+  ]
+}
