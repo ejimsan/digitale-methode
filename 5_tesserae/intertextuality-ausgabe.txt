@@ -1,0 +1,28 @@
+PS C:\git\digitale-methode> python 5_tesserae\Intertextuality.py --text "L 1.0.2.0 Standard Babylonian IV" --line 32 --limit 10
+Indexiert ebl_korpus: 13996 Zeilen
+Indexiert ebl_korpus_manuskripte: 52018 Zeilen
+Indexiert oracc: 164356 Zeilen
+
+Ausgangszeile: ebl_korpus | L 1.0.2.0 Standard Babylonian IV | Z. 32
+Parallelen (mindestens 2 gemeinsame Lemmata): 10
+  1. 30.7657 | ebl_korpus | L 1.0.10.0 Old Babylonian II | Z. 70 | ana I bussurtu I wabālu I šāru I
+     %n šārū | kappī || ana bussurātim | liblūnim
+  2. 30.7657 | ebl_korpus | L 1.0.10.0 Old Babylonian II | Z. 72 | ana I bussurtu I wabālu I šāru I
+     %n šārū | kappī || ana bussurātim | liblūnim
+  3. 30.7657 | ebl_korpus | L 1.0.10.0 Standard Babylonian II | Z. 18 | ana I bussurtu I wabālu I šāru I
+     %n šārū | kappīšu || ana busrati | liblūni
+  4. 30.7657 | ebl_korpus_manuskripte | L 1.0.10.0 Old Babylonian II | Z. 70 | Sb.9470 (1) | ana I bussurtu I wabālu I šāru I
+     {( 10 )} ša-ru kap-pi₂ a-na bu-su₂-ra-tim li-ib-lu-nim
+  5. 30.7657 | ebl_korpus_manuskripte | L 1.0.10.0 Standard Babylonian II | Z. 18 | IM.95180 (1) | ana I bussurtu I wabālu I šāru I
+     IM-MEŠ kap-pi-šu₂ ana bu-us-ra-a-ti lib-lu-u-ni
+  6. 27.5090 | ebl_korpus | L 1.0.10.0 Standard Babylonian III | Z. 22 | ana I bussurtu I wabālu I šāru I
+     %n [a]na itti | ša busratīšu || kappī (|) anzî | ubil | šāru
+  7. 27.5090 | ebl_korpus_manuskripte | L 1.0.10.0 Standard Babylonian III | Z. 22 | IM.95180 (1) | ana I bussurtu I wabālu I šāru I
+     [a]na it-ti ša₂ bu-us-ra-ti-šu₂ | kap-pi an-zi-i u₂-bil ša₂-a-ru
+  8. 27.2324 | ebl_korpus_manuskripte | L 1.0.10.0 Old Babylonian II | Z. 72 | Sb.9470 (1) | ana I bussurtu I wabālu I šāru I
+     ša-ru kap-pi₂ a-na bu-su₂-ra-tim li-ib-lu-nim#
+  9. 25.7300 | ebl_korpus | L 1.0.10.0 Standard Babylonian II | Z. 116 | ana I bussurtu I šāru I
+     %n šārū | kappīšu || ana busrati | liblūni
+ 10. 25.4657 | ebl_korpus | L 1.0.10.0 Standard Babylonian II | Z. 138 | ana I bussurtu I wabālu I šāru I
+     %n šārū | kappīšu || ana busrati | li[blūni]
+PS C:\git\digitale-methode> 
