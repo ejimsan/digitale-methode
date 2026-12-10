@@ -1,4 +1,4 @@
-"""Interaktive Abfrage der Lemmahäufigkeiten aus Seltenheit.txt."""
+"""Interaktive Abfrage der Lemmahäufigkeiten aus der Offline-Ausgabedatei."""
 
 from __future__ import annotations
 
@@ -7,11 +7,13 @@ import math
 from pathlib import Path
 
 
-DEFAULT_INPUT = Path(__file__).resolve().parent / "Seltenheit.txt"
+DEFAULT_INPUT = (
+    Path(__file__).resolve().parent / "Seltenheitsgewichtung_offline.txt"
+)
 HEADER_PATTERN = re.compile(r"^## (.+)$")
 LINES_PATTERN = re.compile(r"^Ausgewertete lemmatisierte Manuskriptzeilen: (\d+)$")
 LEMMA_PATTERN = re.compile(r"^(.+)\t(\d+)\t")
-HOMONYM_PATTERN = re.compile(r"^(.+)\s+([IVXLCDM]+)$")
+HOMONYM_PATTERN = re.compile(r"^(.+)\s+([IVXLCDM]+)$", re.IGNORECASE)
 
 
 def lemma_basis(lemma: str) -> str:
@@ -25,22 +27,36 @@ def normalisiere_lemma(lemma: str) -> str:
     return " ".join(lemma.split()).casefold()
 
 
+def relative_haeufigkeit(haeufigkeit: int, zeilen: int) -> float:
+    """Berechnet die relative Häufigkeit eines Lemmas."""
+    if haeufigkeit <= 0 or zeilen <= 0:
+        raise ValueError("Häufigkeit und Zeilenzahl müssen positiv sein.")
+    return haeufigkeit / zeilen
+
+
 def relative_seltenheit(haeufigkeit: int, zeilen: int) -> float:
-    """Berechnet -ln(relative Häufigkeit) eines Lemmas."""
+    """Berechnet -ln(relative Häufigkeit), etwa für die Bigramm-Abfrage."""
     if haeufigkeit <= 0 or zeilen <= 0:
         raise ValueError("Häufigkeit und Zeilenzahl müssen positiv sein.")
     return -math.log(haeufigkeit / zeilen)
 
 
 def finde_haeufigkeit(gesucht: str, haeufigkeiten: dict[str, int]) -> int | None:
-    """Findet ein Lemma exakt oder über seine Basisform ohne Homonymnummer."""
+    """Findet ein Lemma ohne Beachtung der Großschreibung oder Homonymnummer."""
     gesucht = gesucht.strip()
-    if gesucht in haeufigkeiten:
-        return haeufigkeiten[gesucht]
+    gesucht_normalisiert = normalisiere_lemma(gesucht)
+    for lemma, haeufigkeit in haeufigkeiten.items():
+        if normalisiere_lemma(lemma) == gesucht_normalisiert:
+            return haeufigkeit
+
+    if lemma_basis(gesucht) != gesucht:
+        return None
+
+    basis = normalisiere_lemma(lemma_basis(gesucht))
     passende_lemmas = [
         haeufigkeit
         for lemma, haeufigkeit in haeufigkeiten.items()
-        if normalisiere_lemma(lemma_basis(lemma)) == normalisiere_lemma(gesucht)
+        if normalisiere_lemma(lemma_basis(lemma)) == basis
     ]
     if not passende_lemmas:
         return None
@@ -48,7 +64,7 @@ def finde_haeufigkeit(gesucht: str, haeufigkeiten: dict[str, int]) -> int | None
 
 
 def lese_ausgabe(pfad: Path = DEFAULT_INPUT) -> dict[str, dict[str, int]]:
-    """Liest Textnamen, Zeilenzahlen und Lemmahäufigkeiten aus Seltenheit.txt."""
+    """Liest Textnamen, Zeilenzahlen und Lemmahäufigkeiten aus der Ausgabedatei."""
     texte: dict[str, dict[str, int]] = {}
     aktueller_text: str | None = None
     zeilen: int | None = None
@@ -93,13 +109,17 @@ def formatiere_antwort(
         if absolute_haeufigkeit is None:
             ausgabe.append(f"- {text}: nicht gefunden")
             continue
-        relative_seltenheit_wert = relative_seltenheit(
+        relative_haeufigkeit_wert = relative_haeufigkeit(
+            absolute_haeufigkeit, zeilenzahlen[text]
+        )
+        seltenheitsgewicht = relative_seltenheit(
             absolute_haeufigkeit, zeilenzahlen[text]
         )
         ausgabe.append(
             f"- {text}: absolut {absolute_haeufigkeit} Zeilen, "
-            f"relative Seltenheit {relative_seltenheit_wert:.6f} "
-            f"(-ln({absolute_haeufigkeit}/{zeilenzahlen[text]}))"
+            f"relative Häufigkeit {relative_haeufigkeit_wert:.6f} "
+            f"({absolute_haeufigkeit}/{zeilenzahlen[text]}), "
+            f"Seltenheitsgewicht -ln(relative Häufigkeit) {seltenheitsgewicht:.6f}"
         )
     return "\n".join(ausgabe)
 

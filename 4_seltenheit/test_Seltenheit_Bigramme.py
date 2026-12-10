@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import Seltenheit_Bigramme as bigramme
 
@@ -36,11 +37,12 @@ class SeltenheitBigrammeTests(unittest.TestCase):
             {"Text": 2},
             {"Text": 10},
         )
-        self.assertIn("absolut 2 Zeilen, relative Seltenheit 1.609438", antwort)
+        self.assertIn("absolut 2 Zeilen, relative Häufigkeit 0.200000 (2/10)", antwort)
+        self.assertIn("relative Seltenheit 1.609438 (-ln(2/10))", antwort)
 
     def test_schreibt_svg_mit_achsen_und_letztem_bigramm(self):
         with tempfile.TemporaryDirectory() as verzeichnis:
-            pfad = Path(verzeichnis) / "Bigramme_output.svg"
+            pfad = Path(verzeichnis) / "Lemmapaare_output.svg"
             bigramme.schreibe_svg(
                 pfad,
                 "ina",
@@ -53,7 +55,56 @@ class SeltenheitBigrammeTests(unittest.TestCase):
             self.assertIn("relative Seltenheit", inhalt)
             self.assertIn("Eingabetext", inhalt)
             self.assertIn("Absolute Bigramm-Häufigkeit (Zeilen)", inhalt)
+            self.assertIn("rel. Häufigkeit: 0.200", inhalt)
             self.assertIn("relative Seltenheit: 2.996", inhalt)
+
+    def test_speichert_alle_abfragen_und_letzte_grafik_nach_ende(self):
+        with tempfile.TemporaryDirectory() as verzeichnis:
+            ordner = Path(verzeichnis)
+            report = ordner / "Seltenheit_Lemmatapaare.txt"
+            grafik = ordner / "Lemmapaare_output.svg"
+            with (
+                mock.patch.object(
+                    bigramme,
+                    "lese_ausgabe",
+                    return_value={
+                        "I.5 Erra and Išum": {},
+                        "II.1 The Babylonian Theodicy": {},
+                    },
+                ),
+                mock.patch.object(
+                    bigramme,
+                    "zeilenzahlen_aus_ausgabe",
+                    return_value={
+                        "I.5 Erra and Išum": 10,
+                        "II.1 The Babylonian Theodicy": 20,
+                    },
+                ),
+                mock.patch.object(
+                    bigramme, "bigramm_haeufigkeiten", side_effect=[2, 0]
+                ),
+                mock.patch(
+                    "builtins.input", side_effect=["ina", "ša", "ende"]
+                ),
+            ):
+                bigramme.main(
+                    ausgabedatei=ordner / "input.txt",
+                    korpus=ordner / "corpus.gz",
+                    grafik=grafik,
+                    bericht=report,
+                )
+
+            inhalt = report.read_text(encoding="utf-8")
+            self.assertIn("Abfrage 1: ina + ša", inhalt)
+            self.assertIn(
+                "I.5 Erra and Išum\t2\t0.200000\t1.609438",
+                inhalt,
+            )
+            self.assertIn(
+                "II.1 The Babylonian Theodicy\t0\t0.000000\tnicht definiert",
+                inhalt,
+            )
+            self.assertTrue(grafik.is_file())
 
 
 if __name__ == "__main__":

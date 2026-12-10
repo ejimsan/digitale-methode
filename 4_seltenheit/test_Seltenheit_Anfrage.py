@@ -21,7 +21,7 @@ foo I\t5\t1.386294
 class SeltenheitAnfrageTests(unittest.TestCase):
     def test_liest_texte_und_haeufigkeiten(self):
         with tempfile.TemporaryDirectory() as verzeichnis:
-            pfad = Path(verzeichnis) / "Seltenheit.txt"
+            pfad = Path(verzeichnis) / "Seltenheitsgewichtung_offline.txt"
             pfad.write_text(AUSGABE, encoding="utf-8")
             self.assertEqual(
                 anfrage.lese_ausgabe(pfad),
@@ -38,13 +38,27 @@ class SeltenheitAnfrageTests(unittest.TestCase):
             {"Text A": {"foo I": 2}, "Text B": {"foo I": 5}},
             {"Text A": 10, "Text B": 20},
         )
-        self.assertIn("absolut 2 Zeilen, relative Seltenheit 1.609438", antwort)
-        self.assertIn("absolut 5 Zeilen, relative Seltenheit 1.386294", antwort)
+        self.assertIn(
+            "absolut 2 Zeilen, relative Häufigkeit 0.200000 (2/10), "
+            "Seltenheitsgewicht -ln(relative Häufigkeit) 1.609438",
+            antwort,
+        )
+        self.assertIn(
+            "absolut 5 Zeilen, relative Häufigkeit 0.250000 (5/20), "
+            "Seltenheitsgewicht -ln(relative Häufigkeit) 1.386294",
+            antwort,
+        )
 
     def test_basisform_findet_homonymnummer(self):
         haeufigkeiten = {"ina I": 63, "ina II": 2}
         self.assertEqual(anfrage.finde_haeufigkeit("ina", haeufigkeiten), 65)
         self.assertEqual(anfrage.finde_haeufigkeit("ina I", haeufigkeiten), 63)
+
+    def test_vollstaendiges_lemma_ist_unabhaengig_von_grossschreibung(self):
+        self.assertEqual(
+            anfrage.finde_haeufigkeit("INA ii", {"ina I": 63, "ina II": 2}),
+            2,
+        )
 
     def test_unicode_basisform_findet_homonymnummer(self):
         self.assertEqual(anfrage.finde_haeufigkeit("ša", {"ša I": 74}), 74)

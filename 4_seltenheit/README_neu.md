@@ -44,3 +44,41 @@ die Dateien `4_seltenheit/Seltenheitsgewichtung_online.txt` und
 Häufigkeit sowie Seltenheitsgewicht `-ln(relative Häufigkeit)` aus. Der
 API-Abruf kann wegen der Kapitelgröße einige Minuten dauern. Die Dateien der
 Offline-Version bleiben unverändert.
+
+Programm 2. Teil: Erweitere das Programm um die interaktive Eingabe einzelner Lemmata. 
+Verwendung des Programms Seltenheit_Anfrage.py. Dieses Programm nutzt die Datei `4_seltenheit/Seltenheitsgewichtung_offline.txt`, um Antworten auf Anfragen von Lemmata zu geben. Im ersten Schritt wird nach der Eingabe eines Lemmas gefragt, die Ausgabe erhält die Angabe der absoluten und relativen Häufigkeit des Lemmas je Eingabetext. Die Ausgabe erfolgt interaktiv im Terminal.
+In Seltenheit_Anfrage.py wird die Basisform ohne römische Homonymnummer erkannt.
+Die Groß- und Kleinschreibung spielt bei der Eingabe der Lemmata keine Rolle. 
+Passe das Programm bzgl. der Ausgabedatei an.
+
+## Interaktive Lemma-Abfrage
+
+Mit
+
+```text
+python 4_seltenheit/Seltenheit_Anfrage.py
+```
+
+werden Lemma-Abfragen interaktiv im Terminal ausgeführt. Standardmäßig liest
+das Programm `4_seltenheit/Seltenheitsgewichtung_offline.txt`. Es zeigt für
+jeden Text die absolute Häufigkeit und die relative Häufigkeit
+(`absolute Häufigkeit / Zahl der lemmatisierten Manuskriptzeilen`) sowie das
+Seltenheitsgewicht `-ln(relative Häufigkeit)`. Die Suche ignoriert Groß- und
+Kleinschreibung; Eingaben ohne römische Homonymnummer fassen die passenden
+Homonyme zusammen. Mit `ende` wird das Programm beendet.
+
+## Bigramm-Abfrage
+
+Starte die interaktive Lemmapaar-Abfrage mit
+
+```text
+python 4_seltenheit/Seltenheit_Bigramme.py
+```
+
+Nach Eingabe von zwei Lemmata werden die absoluten und relativen Häufigkeiten
+je Eingabetext sowie die relative Seltenheit `-ln(relative Häufigkeit)`
+angezeigt. Bei Eingabe von `ende` wird der Bericht
+`4_seltenheit/Seltenheit_Lemmatapaare.txt` mit allen abgefragten Paaren
+geschrieben. Das Balkendiagramm für das zuletzt abgefragte Paar wird als
+`4_seltenheit/Lemmapaare_output.svg` gespeichert; es zeigt die absolute
+Häufigkeit sowie Beschriftungen mit relativer Häufigkeit und Seltenheitsgewicht.

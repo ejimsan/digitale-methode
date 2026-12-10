@@ -17,7 +17,8 @@ from Seltenheit_Anfrage import (
 
 
 DEFAULT_CORPUS = Path(__file__).resolve().parents[1] / "daten" / "ebl_korpus_manuskripte.jsonl.gz"
-DEFAULT_GRAPHIC = Path(__file__).resolve().parent / "Bigramme_output.svg"
+DEFAULT_REPORT = Path(__file__).resolve().parent / "Seltenheit_Lemmatapaare.txt"
+DEFAULT_GRAPHIC = Path(__file__).resolve().parent / "Lemmapaare_output.svg"
 TEXTS = {
     "I.5 Erra and Išum": "L 1.0.5.0 Standard Babylonian I",
     "II.1 The Babylonian Theodicy": "L 2.1 Standard Babylonian -",
@@ -58,26 +59,61 @@ def formatiere_antwort(
     ausgabe: dict[str, int],
     zeilenzahlen: dict[str, int],
 ) -> str:
-    """Formatiert absolute Bigrammhäufigkeit und relative Seltenheit."""
+    """Formatiert absolute und relative Häufigkeit sowie relative Seltenheit."""
     antwort = [f'\nErgebnisse für Bigramm "{lemma_1} + {lemma_2}":']
     for text, haeufigkeit in ausgabe.items():
-        seltenheit = (
-            relative_seltenheit(haeufigkeit, zeilenzahlen[text])
-            if haeufigkeit
-            else None
-        )
-        if seltenheit is None:
+        zeilen = zeilenzahlen[text]
+        if haeufigkeit == 0:
             antwort.append(
                 f"- {text}: absolut 0 Zeilen, "
+                f"relative Häufigkeit 0.000000 (0/{zeilen}), "
                 "relative Seltenheit nicht definiert (0 Treffer)"
             )
             continue
+        relative_haeufigkeit = haeufigkeit / zeilen
+        seltenheit = relative_seltenheit(haeufigkeit, zeilen)
         antwort.append(
             f"- {text}: absolut {haeufigkeit} Zeilen, "
+            f"relative Häufigkeit {relative_haeufigkeit:.6f} "
+            f"({haeufigkeit}/{zeilen}), "
             f"relative Seltenheit {seltenheit:.6f} "
             f"(-ln({haeufigkeit}/{zeilenzahlen[text]}))"
         )
     return "\n".join(antwort)
+
+
+def schreibe_bericht(
+    pfad: Path,
+    abfragen: list[tuple[str, str, dict[str, int]]],
+    zeilenzahlen: dict[str, int],
+) -> None:
+    """Schreibt alle abgefragten Lemmapaare und Häufigkeiten in eine Textdatei."""
+    zeilen = [
+        "Auswertung der Lemmapaare",
+        "Seltenheitsgewicht: -ln(relative Häufigkeit).",
+    ]
+    if not abfragen:
+        zeilen.append("Keine Lemmapaare abgefragt.")
+    for nummer, (lemma_1, lemma_2, haeufigkeiten) in enumerate(abfragen, 1):
+        zeilen.extend(
+            [
+                "",
+                f"Abfrage {nummer}: {lemma_1} + {lemma_2}",
+                "Text\tAbsolute Häufigkeit (Zeilen)\tRelative Häufigkeit\tSeltenheitsgewicht",
+            ]
+        )
+        for text, haeufigkeit in haeufigkeiten.items():
+            gesamtzeilen = zeilenzahlen[text]
+            if haeufigkeit:
+                relative_haeufigkeit = haeufigkeit / gesamtzeilen
+                seltenheit = relative_seltenheit(haeufigkeit, gesamtzeilen)
+                zeilen.append(
+                    f"{text}\t{haeufigkeit}\t{relative_haeufigkeit:.6f}\t{seltenheit:.6f}"
+                )
+            else:
+                zeilen.append(f"{text}\t0\t0.000000\tnicht definiert")
+    pfad.parent.mkdir(parents=True, exist_ok=True)
+    pfad.write_text("\n".join(zeilen) + "\n", encoding="utf-8", newline="\n")
 
 
 def schreibe_svg(
@@ -99,10 +135,10 @@ def schreibe_svg(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{breite}" height="{hoehe}" viewBox="0 0 {breite} {hoehe}">',
         '<style>text { font-family: sans-serif; fill: #222; } .title { font-size: 20px; font-weight: bold; } .label { font-size: 13px; } .value { font-size: 12px; } .axis { stroke: #222; stroke-width: 1; } .bar { fill: #4c78a8; }</style>',
         f'<title>Bigramm-Häufigkeit für {html.escape(lemma_1)} und {html.escape(lemma_2)}</title>',
-        '<desc>Die Balken zeigen absolute Häufigkeit in Zeilen; die relative Seltenheit ist der negative Logarithmus der relativen Häufigkeit.</desc>',
+        '<desc>Die Balken zeigen absolute Häufigkeit in Zeilen. Beschriftungen nennen relative Häufigkeit und relative Seltenheit -ln(relative Häufigkeit).</desc>',
         f'<text x="{rand_links}" y="30" class="title">Bigramm: {html.escape(lemma_1)} + {html.escape(lemma_2)}</text>',
         f'<text x="{rand_links}" y="55" class="label">Gemeinsame Nennung in einer Manuskriptzeile</text>',
-        f'<text x="{rand_links}" y="73" class="label">Wert: absolute Häufigkeit (relative Seltenheit)</text>',
+        f'<text x="{rand_links}" y="73" class="label">Balken: absolute Häufigkeit; Beschriftung: relative Häufigkeit und relative Seltenheit</text>',
         f'<line x1="{rand_links}" y1="{rand_oben}" x2="{rand_links}" y2="{rand_oben + diagramm_hoehe}" class="axis"/>',
         f'<line x1="{rand_links}" y1="{rand_oben + diagramm_hoehe}" x2="{breite - rand_rechts}" y2="{rand_oben + diagramm_hoehe}" class="axis"/>',
         f'<text x="{breite / 2}" y="{hoehe - 18}" text-anchor="middle" class="label">Eingabetext</text>',
@@ -112,16 +148,16 @@ def schreibe_svg(
         x = rand_links + (2 * index + 1) * balkenbreite
         balkenhoehe = round(haeufigkeit / maximum * diagramm_hoehe)
         y = rand_oben + diagramm_hoehe - balkenhoehe
-        seltenheit = (
-            relative_seltenheit(haeufigkeit, zeilenzahlen[text])
-            if haeufigkeit
-            else None
-        )
-        wert = (
-            f"{haeufigkeit} (relative Seltenheit: {seltenheit:.3f})"
-            if seltenheit is not None
-            else f"{haeufigkeit} (relative Seltenheit: nicht definiert)"
-        )
+        zeilen = zeilenzahlen[text]
+        if haeufigkeit:
+            relative_haeufigkeit = haeufigkeit / zeilen
+            seltenheit = relative_seltenheit(haeufigkeit, zeilen)
+            wert = (
+                f"{haeufigkeit} (rel. Häufigkeit: {relative_haeufigkeit:.3f}; "
+                f"relative Seltenheit: {seltenheit:.3f})"
+            )
+        else:
+            wert = "0 (rel. Häufigkeit: 0; relative Seltenheit: nicht definiert)"
         svg.extend(
             [
                 f'<rect x="{x:.1f}" y="{y}" width="{balkenbreite:.1f}" height="{balkenhoehe}" class="bar"/>',
@@ -137,6 +173,7 @@ def main(
     ausgabedatei: Path = DEFAULT_OUTPUT,
     korpus: Path = DEFAULT_CORPUS,
     grafik: Path = DEFAULT_GRAPHIC,
+    bericht: Path = DEFAULT_REPORT,
 ) -> None:
     """Startet die interaktive Bigramm-Abfrage."""
     texte = lese_ausgabe(ausgabedatei)
@@ -144,6 +181,7 @@ def main(
     print("Lemma-Bigramm-Häufigkeitsabfrage")
     print("Geben Sie zwei Lemmata ein; mit 'ende' wird das Programm beendet.")
     letzte_abfrage: tuple[str, str, dict[str, int]] | None = None
+    abfragen: list[tuple[str, str, dict[str, int]]] = []
     while True:
         try:
             lemma_1 = input("\nLemma 1: ").strip()
@@ -151,18 +189,12 @@ def main(
             print()
             break
         if lemma_1.lower() in {"ende", "exit", "quit"}:
-            if letzte_abfrage is not None:
-                schreibe_svg(grafik, *letzte_abfrage[:2], letzte_abfrage[2], zeilenzahlen)
-                print(f"Grafik gespeichert: {grafik}")
             break
         if not lemma_1:
             print("Bitte geben Sie ein nichtleeres erstes Lemma ein.")
             continue
         lemma_2 = input("Lemma 2: ").strip()
         if lemma_2.lower() in {"ende", "exit", "quit"}:
-            if letzte_abfrage is not None:
-                schreibe_svg(grafik, *letzte_abfrage[:2], letzte_abfrage[2], zeilenzahlen)
-                print(f"Grafik gespeichert: {grafik}")
             break
         if not lemma_2:
             print("Bitte geben Sie ein nichtleeres zweites Lemma ein.")
@@ -172,12 +204,18 @@ def main(
             text: bigramm_haeufigkeiten(korpus, korpus_text, lemma_1, lemma_2)
             for text, korpus_text in TEXTS.items()
         }
-        # Nur Texte aus Seltenheit.txt werden ausgegeben.
+        # Nur Texte aus der Häufigkeitsausgabe werden ausgegeben.
         haeufigkeiten = {
             text: haeufigkeit for text, haeufigkeit in haeufigkeiten.items() if text in texte
         }
         letzte_abfrage = (lemma_1, lemma_2, haeufigkeiten)
+        abfragen.append(letzte_abfrage)
         print(formatiere_antwort(lemma_1, lemma_2, haeufigkeiten, zeilenzahlen))
+    schreibe_bericht(bericht, abfragen, zeilenzahlen)
+    print(f"Bericht gespeichert: {bericht}")
+    if letzte_abfrage is not None:
+        schreibe_svg(grafik, *letzte_abfrage[:2], letzte_abfrage[2], zeilenzahlen)
+        print(f"Grafik gespeichert: {grafik}")
 
 
 if __name__ == "__main__":
