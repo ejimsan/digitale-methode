@@ -110,6 +110,20 @@ def refs(obj):
             yield from refs(value)
 
 
+def derived_lists(record):
+    """Keep each outer derived list separate, with its original one-based index."""
+    derived = record.get('derived') or []
+    if not isinstance(derived, list):
+        derived = [derived]
+    # Older snapshots can contain one flat list instead of a list of lists.
+    if derived and all(isinstance(item, dict) and item.get('lemma') for item in derived):
+        derived = [derived]
+    for number, group in enumerate(derived, 1):
+        references = list(dict.fromkeys(refs(group)))
+        if references:
+            yield number, references
+
+
 def indices(db):
     """Resolve local eBL references and build direct parent/child relations."""
     heads = defaultdict(set)
@@ -231,3 +245,4 @@ def type1(lemmas, db, ebl_index, oracc_heads, parents, direct_queries=()):
         candidate['matched_by'] = ([name for name, found in
                                     (('direct', direct_match), ('FST', fst_match)) if found])
     return candidates, bases
+

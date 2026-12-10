@@ -2,26 +2,39 @@
 import json
 import os
 import sys
+import unicodedata
 from pathlib import Path
 
 COLORS = {1: '\033[30m', 2: '\033[34m', 3: '\033[32m'}
 RESET = '\033[0m'
 
+
+def roman(number):
+    result = ''
+    for value, symbol in ((1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'),
+                          (100, 'C'), (90, 'XC'), (50, 'L'), (40, 'XL'),
+                          (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')):
+        count, number = divmod(number, value)
+        result += symbol * count
+    return result
+
 def select(candidates, automatic):
     print('\nTYPE 1 — select lemmas (source in parentheses)')
     for number, candidate in enumerate(candidates, 1):
-        label = f" {number:>3}. {candidate['name']} ({candidate['source']})"
+        label = f" {roman(number):>5}. {candidate['name']} ({candidate['source']})"
         if candidate.get('matched_by'):
             label += ' [' + ' + '.join(candidate['matched_by']) + ']'
         print(label + (' [upward]' if candidate.get('upward') else ''))
     if automatic:
         return candidates[:]
     while True:
-        answer = input('Choose numbers, e.g. 1,3 (Enter = all): ').strip()
+        answer = unicodedata.normalize('NFKC', input('Choose I,III or 1,3 (Enter = all): ')).strip().upper()
         if not answer:
             return candidates[:]
         try:
-            numbers = list(dict.fromkeys(int(value.strip()) for value in answer.split(',')))
+            labels = {roman(number): number for number in range(1, len(candidates) + 1)}
+            numbers = list(dict.fromkeys(labels[value.strip()] if value.strip() in labels
+                                        else int(value.strip()) for value in answer.split(',')))
             if numbers and all(1 <= number <= len(candidates) for number in numbers):
                 return [candidates[number - 1] for number in numbers]
         except ValueError:
@@ -62,6 +75,7 @@ def print_final(rows):
 def choose_search_results(rows, automatic=False):
     """The SECOND selection chooses which final Type 1/2/3 entries enter Module 1."""
     print('\nFINAL — select entries for concordance search (Enter = all)')
+    print('I = all Type 1; II = all Type 2; III = all Type 3.')
     for number, row in enumerate(rows, 1):
         label = f" {number:>3}. Type {row['type']}  {row['lemma']} ({row['source']})"
         print(colored(label, row['type']))
@@ -69,13 +83,22 @@ def choose_search_results(rows, automatic=False):
         numbers = list(range(1, len(rows) + 1))
     else:
         while True:
-            answer = input('Search entry numbers, e.g. 1,3 or 2-5 (Enter = all): ').strip()
+            answer = unicodedata.normalize('NFKC', input(
+                'Choose I,II,III or entry numbers/ranges, e.g. I,III or 2-5 (Enter = all): ')).strip().upper()
             if not answer:
                 numbers = list(range(1, len(rows) + 1))
                 break
             try:
                 numbers = []
                 for part in answer.split(','):
+                    token = part.strip()
+                    if token in ('I', 'II', 'III'):
+                        chosen_type = {'I': 1, 'II': 2, 'III': 3}[token]
+                        selected = [n for n, row in enumerate(rows, 1) if row['type'] == chosen_type]
+                        if not selected:
+                            raise ValueError
+                        numbers.extend(selected)
+                        continue
                     bounds = part.strip().split('-')
                     if len(bounds) == 1:
                         numbers.append(int(bounds[0]))
@@ -91,5 +114,5 @@ def choose_search_results(rows, automatic=False):
                     break
             except ValueError:
                 pass
-            print('Please enter listed numbers, optionally using ranges.')
+            print('Use I, II, III for available types, or listed entry numbers/ranges.')
     return [dict(rows[number - 1], number=number) for number in numbers]
