@@ -30,6 +30,22 @@ class SeltenheitBigrammeTests(unittest.TestCase):
                 1,
             )
 
+    def test_bigramm_suche_ignoriert_vokallaenge(self):
+        eintraege = [
+            {
+                "text": "Test",
+                "woerter": [{"lemma": ["qātu I"]}, {"lemma": ["asâmu I"]}],
+            }
+        ]
+        with tempfile.TemporaryDirectory() as verzeichnis:
+            pfad = Path(verzeichnis) / "daten.jsonl.gz"
+            with gzip.open(pfad, "wt", encoding="utf-8") as datei:
+                datei.write(json.dumps(eintraege[0], ensure_ascii=False) + "\n")
+            self.assertEqual(
+                bigramme.bigramm_haeufigkeiten(pfad, "Test", "qatu", "asamu"),
+                1,
+            )
+
     def test_formatiert_absolute_und_relative_haeufigkeit(self):
         antwort = bigramme.formatiere_antwort(
             "ina",

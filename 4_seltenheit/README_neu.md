@@ -64,8 +64,8 @@ das Programm `4_seltenheit/Seltenheitsgewichtung_offline.txt`. Es zeigt für
 jeden Text die absolute Häufigkeit und die relative Häufigkeit
 (`absolute Häufigkeit / Zahl der lemmatisierten Manuskriptzeilen`) sowie das
 Seltenheitsgewicht `-ln(relative Häufigkeit)`. Die Suche ignoriert Groß- und
-Kleinschreibung; Eingaben ohne römische Homonymnummer fassen die passenden
-Homonyme zusammen. Mit `ende` wird das Programm beendet.
+Kleinschreibung und Vokallängezeichen; Eingaben ohne römische Homonymnummer
+fassen die passenden Homonyme zusammen. Mit `ende` wird das Programm beendet.
 
 ## Bigramm-Abfrage
 
@@ -82,3 +82,9 @@ angezeigt. Bei Eingabe von `ende` wird der Bericht
 geschrieben. Das Balkendiagramm für das zuletzt abgefragte Paar wird als
 `4_seltenheit/Lemmapaare_output.svg` gespeichert; es zeigt die absolute
 Häufigkeit sowie Beschriftungen mit relativer Häufigkeit und Seltenheitsgewicht.
+Beim Lemma-Vergleich werden Vokallängezeichen ignoriert.
+
+Ergänzungen:
+Stelle sicher, dass Längezeichen über den Vokalen wie z.B. bei einem a (qātu) oder ein â einen Treffer für den Vokal nicht verhindern. Dies soll für die Programme Seltenheit_Anfrage.py und Seltenheit_Bigramme.py gelten.
+
+Prüfe, teste und optimiere die Programme in 4_seltenheit. Achte auf Übersichtlichkeit im Code.

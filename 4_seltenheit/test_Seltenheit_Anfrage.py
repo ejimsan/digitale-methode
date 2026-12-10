@@ -63,6 +63,13 @@ class SeltenheitAnfrageTests(unittest.TestCase):
     def test_unicode_basisform_findet_homonymnummer(self):
         self.assertEqual(anfrage.finde_haeufigkeit("ša", {"ša I": 74}), 74)
 
+    def test_suche_ignoriert_vokallaenge_mit_makron_und_zirkumflex(self):
+        self.assertEqual(anfrage.finde_haeufigkeit("qatu", {"qātu I": 12}), 12)
+        self.assertEqual(anfrage.finde_haeufigkeit("asamu", {"asāmu I": 5}), 5)
+        self.assertEqual(anfrage.finde_haeufigkeit("asamu", {"asâmu I": 4}), 4)
+        self.assertEqual(anfrage.finde_haeufigkeit("qātu", {"qatu I": 3}), 3)
+        self.assertIsNone(anfrage.finde_haeufigkeit("s", {"š I": 1}))
+
     def test_suche_ist_unabhaengig_von_gross_und_kleinschreibung(self):
         self.assertEqual(anfrage.finde_haeufigkeit("erra", {"Erra I": 48}), 48)
 

@@ -1,7 +1,7 @@
 Auswertung der Lemmapaare
 Seltenheitsgewicht: -ln(relative Häufigkeit).
 
-Abfrage 1: ina + ša
+Abfrage 1: qatu + asamu
 Text	Absolute Häufigkeit (Zeilen)	Relative Häufigkeit	Seltenheitsgewicht
-I.5 Erra and Išum	10	0.016694	4.092677
-II.1 The Babylonian Theodicy	1	0.001239	6.693324
+I.5 Erra and Išum	1	0.001669	6.395262
+II.1 The Babylonian Theodicy	0	0.000000	nicht definiert

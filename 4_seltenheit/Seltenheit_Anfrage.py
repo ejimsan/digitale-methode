@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import math
+import unicodedata
 from pathlib import Path
 
 
@@ -14,6 +15,20 @@ HEADER_PATTERN = re.compile(r"^## (.+)$")
 LINES_PATTERN = re.compile(r"^Ausgewertete lemmatisierte Manuskriptzeilen: (\d+)$")
 LEMMA_PATTERN = re.compile(r"^(.+)\t(\d+)\t")
 HOMONYM_PATTERN = re.compile(r"^(.+)\s+([IVXLCDM]+)$", re.IGNORECASE)
+VOWEL_LENGTH_TRANSLATION = str.maketrans(
+    {
+        "ā": "a",
+        "â": "a",
+        "ē": "e",
+        "ê": "e",
+        "ī": "i",
+        "î": "i",
+        "ō": "o",
+        "ô": "o",
+        "ū": "u",
+        "û": "u",
+    }
+)
 
 
 def lemma_basis(lemma: str) -> str:
@@ -23,8 +38,9 @@ def lemma_basis(lemma: str) -> str:
 
 
 def normalisiere_lemma(lemma: str) -> str:
-    """Vereinheitlicht Leerraum und Groß-/Kleinschreibung für Vergleiche."""
-    return " ".join(lemma.split()).casefold()
+    """Ignoriert Leerraum, Großschreibung und Längezeichen auf Vokalen."""
+    normalisiert = unicodedata.normalize("NFC", " ".join(lemma.split()).casefold())
+    return normalisiert.translate(VOWEL_LENGTH_TRANSLATION)
 
 
 def relative_haeufigkeit(haeufigkeit: int, zeilen: int) -> float:
