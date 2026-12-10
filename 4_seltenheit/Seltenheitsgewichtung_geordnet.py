@@ -74,6 +74,8 @@ def seltenheitsgewicht(haeufigkeit: int, zeilen: int) -> float:
     """Berechnet -ln der relativen Häufigkeit in lemmatisierten Zeilen."""
     if haeufigkeit <= 0 or zeilen <= 0 or haeufigkeit > zeilen:
         raise ValueError("Häufigkeit und Zeilenzahl müssen gültig und positiv sein.")
+    if haeufigkeit == zeilen:
+        return 0.0
     return -math.log(haeufigkeit / zeilen)
 
 
@@ -123,9 +125,9 @@ def schreibe_svg(
     pfad: Path, statistiken: dict[str, tuple[Counter[str], int]]
 ) -> None:
     """Schreibt zwei separate horizontale Häufigkeitsdiagramme in eine SVG-Datei."""
-    breite = 1200
+    breite = 1400
     rand_links = 270
-    balkenbreite_max = 820
+    balkenbreite_max = 900
     zeilenhoehe = 18
     diagramm_oben = 88
     diagramm_abstand = 42
@@ -138,7 +140,7 @@ def schreibe_svg(
         '<?xml version="1.0" encoding="UTF-8"?>',
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{breite}" height="{hoehe}" viewBox="0 0 {breite} {hoehe}">',
         "<title>Lemmahäufigkeiten in Erra and Išum und der Babylonischen Theodizee</title>",
-        "<desc>Zwei getrennte Balkendiagramme mit Lemma und absoluter Häufigkeit in Manuskriptzeilen.</desc>",
+        "<desc>Zwei getrennte Balkendiagramme mit Lemma, absoluter Häufigkeit und Seltenheitsgewicht -ln(relative Häufigkeit).</desc>",
         '<style>text { font-family: sans-serif; fill: #222; } .title { font-size: 20px; font-weight: bold; } .subtitle { font-size: 13px; } .label { font-size: 12px; } .value { font-size: 11px; } .bar { fill: #4c78a8; } .bar-alt { fill: #f58518; } .axis { stroke: #555; stroke-width: 1; }</style>',
     ]
     y_base = 0
@@ -149,11 +151,11 @@ def schreibe_svg(
         svg.extend(
             [
                 f'<text x="{rand_links}" y="{y_base + 30}" class="title">{html.escape(titel)}</text>',
-                f'<text x="{rand_links}" y="{y_base + 52}" class="subtitle">Absolute Lemmahäufigkeit (Manuskriptzeilen); sortiert nach Häufigkeit</text>',
+                f'<text x="{rand_links}" y="{y_base + 52}" class="subtitle">Balken: absolute Häufigkeit; Beschriftung: Häufigkeit | Seltenheitsgewicht -ln(relative Häufigkeit)</text>',
             ]
         )
         start_y = y_base + diagramm_oben
-        for zeilen_index, (lemma, anzahl, _) in enumerate(werte):
+        for zeilen_index, (lemma, anzahl, gewicht) in enumerate(werte):
             y = start_y + zeilen_index * zeilenhoehe
             breite_balken = max(1, round(anzahl / max_haeufigkeit * balkenbreite_max))
             balkenklasse = "bar" if index == 0 else "bar-alt"
@@ -161,7 +163,7 @@ def schreibe_svg(
                 [
                     f'<text x="{rand_links - 10}" y="{y + 13}" text-anchor="end" class="label">{html.escape(lemma)}</text>',
                     f'<rect x="{rand_links}" y="{y + 2}" width="{breite_balken}" height="12" class="{balkenklasse}"/>',
-                    f'<text x="{rand_links + breite_balken + 6}" y="{y + 13}" class="value">{anzahl}</text>',
+                    f'<text x="{rand_links + breite_balken + 6}" y="{y + 13}" class="value">{anzahl} | Gewicht: {gewicht:.3f}</text>',
                 ]
             )
         achsen_y = start_y + len(werte) * zeilenhoehe

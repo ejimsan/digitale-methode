@@ -48,7 +48,9 @@ class SeltenheitsgewichtungGeordnetTests(unittest.TestCase):
         self.assertIn("## I.5 Erra and Išum", inhalt)
         self.assertIn("## II.1 The Babylonian Theodicy", inhalt)
         self.assertIn("häufig I", inhalt)
-        self.assertIn(">2</text>", inhalt)
+        self.assertIn(">2 | Gewicht: 0.000</text>", inhalt)
+        self.assertIn("1 | Gewicht: 0.693", inhalt)
+        self.assertIn("-ln(relative Häufigkeit)", inhalt)
 
     def test_main_schreibt_ausgabe_und_svg_aus_gzip_jsonl(self):
         with tempfile.TemporaryDirectory() as verzeichnis:
@@ -64,6 +66,8 @@ class SeltenheitsgewichtungGeordnetTests(unittest.TestCase):
 
             text = ausgabe.read_text(encoding="utf-8")
             self.assertLess(text.index("häufig I\t2"), text.index("selten I\t1"))
+            self.assertIn("häufig I\t2\t0.000000", text)
+            self.assertIn("selten I\t1\t0.693147", text)
             self.assertIn("## I.5 Erra and Išum", text)
             self.assertIn("## II.1 The Babylonian Theodicy", text)
             self.assertTrue((grafik / "erra_theodizee.svg").is_file())
