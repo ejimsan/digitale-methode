@@ -7,7 +7,7 @@ import unicodedata
 from collections import defaultdict
 from itertools import product
 from pathlib import Path
-from dictionary import flat, input_spelling, normalized, oracc_head, oracc_links, refs
+from dictionary import derived_lists, flat, input_spelling, normalized, oracc_head, oracc_links
 
 def locate(binary=None, model=None):
     """Explicit paths > environment settings > standard installation locations."""
@@ -130,9 +130,12 @@ def type2(selected_o, selected_e, bases, db, oracc_forms, resolve, binary, model
                     for match in sorted(oracc_index.get(normalized(form), ())):
                         matches_o[match].append({'seed': seed, 'generated': form})
             else:
-                # Search ONLY the selected entry's explicit derived list.
-                for word, homonym in refs(record.get('derived')):
-                    for child in sorted(resolve(word, homonym)):
+                # Match in the original scope, then add siblings from THAT small list.
+                for number, references in derived_lists(record):
+                    members = sorted({child for word, homonym in references
+                                      for child in resolve(word, homonym)})
+                    evidence = []
+                    for child in members:
                         target = db[child]
                         spellings = {normalized(flat(target.get('lemma')))}
                         spellings.update(normalized(flat(form.get('lemma')))
@@ -140,8 +143,11 @@ def type2(selected_o, selected_e, bases, db, oracc_forms, resolve, binary, model
                                          if isinstance(form, dict))
                         for form in sorted(generated):
                             if normalized(form) in spellings:
-                                matches_e[child].append({'seed': seed, 'generated': form,
-                                                        'derived_reference': word + ' ' + homonym})
+                                evidence.append({'seed': seed, 'generated': form,
+                                                 'matched_entry': child, 'derived_list': number})
+                    if evidence:
+                        for child in members:
+                            matches_e[child].extend(evidence)
             diagnostics.append({'source': source, 'seed': seed, 'attempted_analyses': attempted,
                                 'successful_analyses': accepted, 'generated': len(generated)})
     return matches_o, matches_e, diagnostics
