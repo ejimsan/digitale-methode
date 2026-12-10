@@ -23,3 +23,24 @@ Seltenheitsgewicht ist `-ln(Häufigkeit / Zahl der lemmatisierten Zeilen)`.
 Die SVG-Datei enthält für jeden Text ein eigenes horizontales Balkendiagramm
 mit Lemma, absoluter Häufigkeit und Seltenheitsgewicht. Das Programm liest
 `daten/ebl_korpus_manuskripte.jsonl.gz` ausschließlich lesend ein.
+
+prompt für das Programm 1. Teil online version: Seltenheitsgewichtung graphisch darstellen, als Datenquelle online auf EBL zugreifen (über die api) oder oracc benutzen aus den Programmen in 3_oracc. Verwende dafür neue Namen: für das Programm Seltenheitsgewichtung_geordnet_online.py, für die Ausgabedatei Seltenheitsgewichtung_online.txt, für die graphische Ausgabe: erra_theodizee_onlin.svg. Verändere die bestehenden Dateien aus der offline-Version nicht.
+Lass mich wissen, ob du auf oracc oder EBL direkt zugreifen kannst.
+
+## Online-Version
+
+Der direkte Zugriff auf die öffentliche eBL-API funktioniert. Vom
+Projektverzeichnis aus erzeugt
+
+```text
+python 4_seltenheit/Seltenheitsgewichtung_geordnet_online.py
+```
+
+die Dateien `4_seltenheit/Seltenheitsgewichtung_online.txt` und
+`4_seltenheit/erra_theodizee_onlin.svg`. Das Programm lädt die Kapitel
+`/api/texts/L/1/5/chapters/Standard%20Babylonian/I` (Erra I) und
+`/api/texts/L/2/1/chapters/Standard%20Babylonian/-` (Theodizee) von
+`https://www.ebl.lmu.de`. Es zählt die Lemmata je Manuskriptzeile und schreibt
+Häufigkeit sowie Seltenheitsgewicht `-ln(relative Häufigkeit)` aus. Der
+API-Abruf kann wegen der Kapitelgröße einige Minuten dauern. Die Dateien der
+Offline-Version bleiben unverändert.
