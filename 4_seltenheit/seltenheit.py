@@ -62,6 +62,32 @@ def berechne_text_lemmahaeufigkeiten(
     return haeufigkeiten, zeilen
 
 
+def berechne_alle_text_lemmahaeufigkeiten(
+    eintraege: Iterable[dict],
+) -> dict[str, tuple[Counter[str], int]]:
+    """Zählt Lemmata für alle Zieltexte in einem Korpusdurchlauf."""
+    text_ids = [text for _, text, _ in TEXTS]
+    haeufigkeiten = {text: Counter() for text in text_ids}
+    zeilenzahlen = Counter()
+
+    for eintrag in eintraege:
+        text = eintrag.get("text")
+        if text not in haeufigkeiten:
+            continue
+        lemmas = lemmas_der_zeile(eintrag)
+        if lemmas:
+            haeufigkeiten[text].update(lemmas)
+            zeilenzahlen[text] += 1
+
+    for text in text_ids:
+        if not haeufigkeiten[text]:
+            raise ValueError(f"Der Text {text!r} enthält keine lemmatisierten Zeilen.")
+    return {
+        text: (haeufigkeiten[text], zeilenzahlen[text])
+        for text in text_ids
+    }
+
+
 def seltenheitsgewicht(haeufigkeit: int, zeilen: int) -> float:
     """Berechnet -ln(relative Häufigkeit)."""
     return -math.log(haeufigkeit / zeilen)
@@ -78,7 +104,9 @@ def sortiere_lemmas(
     return sorted(werte, key=lambda wert: (-wert[2], wert[0]))
 
 
-def text_abschnitt(titel: str, text: str, zeilen: int, werte: list[tuple[str, int, float]]) -> list[str]:
+def text_abschnitt(
+    titel: str, text: str, zeilen: int, werte: list[tuple[str, int, float]]
+) -> list[str]:
     ausgabe = [
         "",
         titel,
@@ -88,25 +116,41 @@ def text_abschnitt(titel: str, text: str, zeilen: int, werte: list[tuple[str, in
         "Lemma\tZeilen\tRelative Seltenheit",
         "--------------------------------",
     ]
-    ausgabe.extend(f"{lemma}\t{anzahl}\t{gewicht:.6f}" for lemma, anzahl, gewicht in werte)
+    ausgabe.extend(
+        f"{lemma}\t{anzahl}\t{gewicht:.6f}"
+        for lemma, anzahl, gewicht in werte
+    )
     return ausgabe
 
 
-def berechne_ausgabe(eintraege: Iterable[dict]) -> list[str]:
-    """Erzeugt die vollständige Textausgabe für beide Texte."""
-    eintraege = list(eintraege)
+def berechne_ausgabe_aus_statistiken(
+    statistiken: dict[str, tuple[Counter[str], int]],
+) -> list[str]:
+    """Formatiert Textabschnitte aus bereits berechneten Häufigkeiten."""
     ausgabe = [
         "Seltenheitsauswertung aller Lemmata",
         "Gezählt wird höchstens einmal pro Lemma und Manuskriptzeile.",
         "Relative Seltenheit: -ln(relative Häufigkeit).",
     ]
     for titel, text, _ in TEXTS:
-        haeufigkeiten, zeilen = berechne_text_lemmahaeufigkeiten(eintraege, text)
-        ausgabe.extend(text_abschnitt(titel, text, zeilen, sortiere_lemmas(haeufigkeiten, zeilen)))
+        haeufigkeiten, zeilen = statistiken[text]
+        ausgabe.extend(
+            text_abschnitt(
+                titel, text, zeilen, sortiere_lemmas(haeufigkeiten, zeilen)
+            )
+        )
     return ausgabe + [""]
 
 
-def schreibe_svg(pfad: Path, titel: str, haeufigkeiten: Counter[str], zeilen: int) -> None:
+def berechne_ausgabe(eintraege: Iterable[dict]) -> list[str]:
+    """Erzeugt die vollständige Textausgabe für beide Texte."""
+    statistiken = berechne_alle_text_lemmahaeufigkeiten(eintraege)
+    return berechne_ausgabe_aus_statistiken(statistiken)
+
+
+def schreibe_svg(
+    pfad: Path, titel: str, haeufigkeiten: Counter[str], zeilen: int
+) -> None:
     """Schreibt den nach Seltenheit geordneten Wortschatz als SVG-Diagramm."""
     werte = sortiere_lemmas(haeufigkeiten, zeilen)
     balkenhoehe, rand_oben = 18, 80
@@ -151,12 +195,16 @@ def main(
     grafik_verzeichnis: Path = DEFAULT_GRAPHICS,
 ) -> None:
     """Erzeugt Textausgabe und je eine SVG-Grafik pro Text."""
-    eintraege = list(lese_zeilen(eingabe))
+    statistiken = berechne_alle_text_lemmahaeufigkeiten(lese_zeilen(eingabe))
     ausgabe.parent.mkdir(parents=True, exist_ok=True)
-    ausgabe.write_text("\n".join(berechne_ausgabe(eintraege)) + "\n", encoding="utf-8", newline="\n")
+    ausgabe.write_text(
+        "\n".join(berechne_ausgabe_aus_statistiken(statistiken)) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     grafik_verzeichnis.mkdir(parents=True, exist_ok=True)
     for titel, text, dateiname in TEXTS:
-        haeufigkeiten, zeilen = berechne_text_lemmahaeufigkeiten(eintraege, text)
+        haeufigkeiten, zeilen = statistiken[text]
         schreibe_svg(grafik_verzeichnis / dateiname, titel, haeufigkeiten, zeilen)
 
 

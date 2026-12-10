@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import re
 import math
+import re
 import unicodedata
 from pathlib import Path
 
@@ -38,7 +38,7 @@ def lemma_basis(lemma: str) -> str:
 
 
 def normalisiere_lemma(lemma: str) -> str:
-    """Ignoriert Leerraum, Großschreibung und Längezeichen auf Vokalen."""
+    """Ignoriert Leerraum, Großschreibung und Längenzeichen auf Vokalen."""
     normalisiert = unicodedata.normalize("NFC", " ".join(lemma.split()).casefold())
     return normalisiert.translate(VOWEL_LENGTH_TRANSLATION)
 
@@ -52,9 +52,7 @@ def relative_haeufigkeit(haeufigkeit: int, zeilen: int) -> float:
 
 def relative_seltenheit(haeufigkeit: int, zeilen: int) -> float:
     """Berechnet -ln(relative Häufigkeit), etwa für die Bigramm-Abfrage."""
-    if haeufigkeit <= 0 or zeilen <= 0:
-        raise ValueError("Häufigkeit und Zeilenzahl müssen positiv sein.")
-    return -math.log(haeufigkeit / zeilen)
+    return -math.log(relative_haeufigkeit(haeufigkeit, zeilen))
 
 
 def finde_haeufigkeit(gesucht: str, haeufigkeiten: dict[str, int]) -> int | None:
@@ -79,9 +77,12 @@ def finde_haeufigkeit(gesucht: str, haeufigkeiten: dict[str, int]) -> int | None
     return sum(passende_lemmas)
 
 
-def lese_ausgabe(pfad: Path = DEFAULT_INPUT) -> dict[str, dict[str, int]]:
-    """Liest Textnamen, Zeilenzahlen und Lemmahäufigkeiten aus der Ausgabedatei."""
+def lese_statistiken(
+    pfad: Path = DEFAULT_INPUT,
+) -> tuple[dict[str, dict[str, int]], dict[str, int]]:
+    """Liest Lemmahäufigkeiten und Zeilenzahlen gemeinsam aus der Ausgabedatei."""
     texte: dict[str, dict[str, int]] = {}
+    zeilenzahlen: dict[str, int] = {}
     aktueller_text: str | None = None
     zeilen: int | None = None
 
@@ -101,6 +102,7 @@ def lese_ausgabe(pfad: Path = DEFAULT_INPUT) -> dict[str, dict[str, int]]:
             zeilen_treffer = LINES_PATTERN.match(zeile)
             if zeilen_treffer:
                 zeilen = int(zeilen_treffer.group(1))
+                zeilenzahlen[aktueller_text] = zeilen
                 continue
 
             lemma_treffer = LEMMA_PATTERN.match(zeile)
@@ -112,7 +114,14 @@ def lese_ausgabe(pfad: Path = DEFAULT_INPUT) -> dict[str, dict[str, int]]:
         raise ValueError(f"Keine Textabschnitte in {pfad} gefunden.")
     if any(not eintraege for eintraege in texte.values()):
         raise ValueError(f"Mindestens ein Textabschnitt in {pfad} enthält keine Lemmata.")
-    return texte
+    if set(texte) != set(zeilenzahlen):
+        raise ValueError(f"Textabschnitte oder Zeilenzahlen in {pfad} sind unvollständig.")
+    return texte, zeilenzahlen
+
+
+def lese_ausgabe(pfad: Path = DEFAULT_INPUT) -> dict[str, dict[str, int]]:
+    """Liest die Lemmahäufigkeiten je Text aus der Ausgabedatei."""
+    return lese_statistiken(pfad)[0]
 
 
 def formatiere_antwort(
@@ -142,27 +151,12 @@ def formatiere_antwort(
 
 def zeilenzahlen_aus_ausgabe(pfad: Path = DEFAULT_INPUT) -> dict[str, int]:
     """Liest die Gesamtzahl der lemmatisierten Zeilen je Text."""
-    zahlen: dict[str, int] = {}
-    aktueller_text: str | None = None
-    with pfad.open(encoding="utf-8") as datei:
-        for rohzeile in datei:
-            zeile = rohzeile.rstrip("\n")
-            kopf = HEADER_PATTERN.match(zeile)
-            if kopf:
-                aktueller_text = kopf.group(1)
-                continue
-            treffer = LINES_PATTERN.match(zeile)
-            if treffer and aktueller_text is not None:
-                zahlen[aktueller_text] = int(treffer.group(1))
-    if not zahlen:
-        raise ValueError(f"Keine Zeilenzahlen in {pfad} gefunden.")
-    return zahlen
+    return lese_statistiken(pfad)[1]
 
 
 def main(pfad: Path = DEFAULT_INPUT) -> None:
     """Startet die interaktive Lemma-Abfrage."""
-    texte = lese_ausgabe(pfad)
-    zeilenzahlen = zeilenzahlen_aus_ausgabe(pfad)
+    texte, zeilenzahlen = lese_statistiken(pfad)
     print("Lemma-Häufigkeitsabfrage")
     print("Geben Sie ein Lemma ein; mit 'ende' wird das Programm beendet.")
     while True:

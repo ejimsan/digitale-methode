@@ -30,6 +30,29 @@ class SeltenheitBigrammeTests(unittest.TestCase):
                 1,
             )
 
+    def test_bigramme_fuer_mehrere_texte_in_einem_durchlauf(self):
+        eintraege = [
+            {"text": "Test A", "woerter": [{"lemma": ["ina I", "ša I"]}]},
+            {"text": "Test B", "woerter": [{"lemma": ["ina I"]}]},
+            {"text": "Test B", "woerter": [{"lemma": ["ina I", "ša I"]}]},
+        ]
+        with tempfile.TemporaryDirectory() as verzeichnis:
+            pfad = Path(verzeichnis) / "daten.jsonl.gz"
+            with gzip.open(pfad, "wt", encoding="utf-8") as datei:
+                for eintrag in eintraege:
+                    datei.write(json.dumps(eintrag) + "\n")
+            with mock.patch.object(
+                bigramme.gzip, "open", wraps=gzip.open
+            ) as gzip_oeffnen:
+                haeufigkeiten = bigramme.bigramm_haeufigkeiten_fuer_texte(
+                    pfad,
+                    {"Text A": "Test A", "Text B": "Test B"},
+                    "ina",
+                    "ša",
+                )
+            self.assertEqual(haeufigkeiten, {"Text A": 1, "Text B": 1})
+            gzip_oeffnen.assert_called_once()
+
     def test_bigramm_suche_ignoriert_vokallaenge(self):
         eintraege = [
             {
@@ -82,22 +105,25 @@ class SeltenheitBigrammeTests(unittest.TestCase):
             with (
                 mock.patch.object(
                     bigramme,
-                    "lese_ausgabe",
-                    return_value={
-                        "I.5 Erra and Išum": {},
-                        "II.1 The Babylonian Theodicy": {},
-                    },
+                    "lese_statistiken",
+                    return_value=(
+                        {
+                            "I.5 Erra and Išum": {},
+                            "II.1 The Babylonian Theodicy": {},
+                        },
+                        {
+                            "I.5 Erra and Išum": 10,
+                            "II.1 The Babylonian Theodicy": 20,
+                        },
+                    ),
                 ),
                 mock.patch.object(
                     bigramme,
-                    "zeilenzahlen_aus_ausgabe",
+                    "bigramm_haeufigkeiten_fuer_texte",
                     return_value={
-                        "I.5 Erra and Išum": 10,
-                        "II.1 The Babylonian Theodicy": 20,
+                        "I.5 Erra and Išum": 2,
+                        "II.1 The Babylonian Theodicy": 0,
                     },
-                ),
-                mock.patch.object(
-                    bigramme, "bigramm_haeufigkeiten", side_effect=[2, 0]
                 ),
                 mock.patch(
                     "builtins.input", side_effect=["ina", "ša", "ende"]

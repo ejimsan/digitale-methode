@@ -61,9 +61,10 @@ Für eine interaktive Lemma-Abfrage:
 python 4_seltenheit/Seltenheit_Anfrage.py
 ```
 
-Das Programm liest `Seltenheit.txt` und gibt die absolute Häufigkeit sowie die
-relative Seltenheit (`-ln(relative Häufigkeit)`) des eingegebenen Lemmas für
-beide Texte aus. Mit `ende` wird die Abfrage beendet.
+Das Programm liest `Seltenheitsgewichtung_offline.txt` und gibt für beide
+Texte die absolute und relative Häufigkeit sowie die relative Seltenheit
+(`-ln(relative Häufigkeit)`) des eingegebenen Lemmas aus. Es ignoriert
+Groß-/Kleinschreibung und Vokallängezeichen. Mit `ende` wird die Abfrage beendet.
 
 Für Bigramm-Abfragen:
 
@@ -71,10 +72,10 @@ Für Bigramm-Abfragen:
 python 4_seltenheit/Seltenheit_Bigramme.py
 ```
 
-Das Programm fragt zwei Lemmata ab und zählt Zeilen, in denen beide Lemmata
-vorkommen. Es erkennt auch Eingaben ohne Homonymnummer, etwa `ina` für
-`ina I`. Für die gemeinsame Zeilenzählung liest es das unveränderte
-`daten/ebl_korpus_manuskripte.jsonl.gz`; die relativen Häufigkeiten beziehen
-sich auf die Zeilenzahlen aus `Seltenheit.txt`. Nach `ende` wird die Grafik
-des zuletzt abgefragten Bigramms als `4_seltenheit/Bigramme_output.svg`
-gespeichert.
+Das Programm fragt zwei Lemmata ab und zählt in einem Korpusdurchlauf die
+Zeilen, in denen beide vorkommen. Es erkennt Eingaben ohne Homonymnummer und
+ignoriert Vokallängezeichen. Die relativen Häufigkeiten beziehen sich auf die
+Zeilenzahlen aus `Seltenheitsgewichtung_offline.txt`. Nach `ende` werden alle
+abgefragten Paare in `4_seltenheit/Seltenheit_Lemmatapaare.txt` gespeichert;
+das Diagramm des zuletzt abgefragten Paars wird als
+`4_seltenheit/Lemmapaare_output.svg` ausgegeben.

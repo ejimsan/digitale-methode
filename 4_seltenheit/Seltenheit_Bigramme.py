@@ -10,13 +10,14 @@ from pathlib import Path
 from Seltenheit_Anfrage import (
     DEFAULT_INPUT as DEFAULT_OUTPUT,
     finde_haeufigkeit,
-    lese_ausgabe,
+    lese_statistiken,
     relative_seltenheit,
-    zeilenzahlen_aus_ausgabe,
 )
 
 
-DEFAULT_CORPUS = Path(__file__).resolve().parents[1] / "daten" / "ebl_korpus_manuskripte.jsonl.gz"
+DEFAULT_CORPUS = (
+    Path(__file__).resolve().parents[1] / "daten" / "ebl_korpus_manuskripte.jsonl.gz"
+)
 DEFAULT_REPORT = Path(__file__).resolve().parent / "Seltenheit_Lemmatapaare.txt"
 DEFAULT_GRAPHIC = Path(__file__).resolve().parent / "Lemmapaare_output.svg"
 TEXTS = {
@@ -34,11 +35,25 @@ def bigramm_haeufigkeiten(
     pfad: Path, text: str, lemma_1: str, lemma_2: str
 ) -> int:
     """Zählt Zeilen, die beide gesuchten Lemmata enthalten."""
-    treffer = 0
+    return bigramm_haeufigkeiten_fuer_texte(
+        pfad, {text: text}, lemma_1, lemma_2
+    )[text]
+
+
+def bigramm_haeufigkeiten_fuer_texte(
+    pfad: Path,
+    texte: dict[str, str],
+    lemma_1: str,
+    lemma_2: str,
+) -> dict[str, int]:
+    """Zählt Lemmapaare für mehrere Texte in einem Korpusdurchlauf."""
+    namen_nach_korpus_id = {korpus_id: name for name, korpus_id in texte.items()}
+    haeufigkeiten = dict.fromkeys(texte, 0)
     with gzip.open(pfad, "rt", encoding="utf-8") as datei:
         for rohzeile in datei:
             eintrag = json.loads(rohzeile)
-            if eintrag.get("text") != text:
+            text = namen_nach_korpus_id.get(eintrag.get("text"))
+            if text is None:
                 continue
             lemmata = {
                 lemma
@@ -49,8 +64,8 @@ def bigramm_haeufigkeiten(
             if lemmata and lemma_vorhanden(lemma_1, lemmata) and lemma_vorhanden(
                 lemma_2, lemmata
             ):
-                treffer += 1
-    return treffer
+                haeufigkeiten[text] += 1
+    return haeufigkeiten
 
 
 def formatiere_antwort(
@@ -166,6 +181,7 @@ def schreibe_svg(
             ]
         )
     svg.append("</svg>\n")
+    pfad.parent.mkdir(parents=True, exist_ok=True)
     pfad.write_text("\n".join(svg), encoding="utf-8", newline="\n")
 
 
@@ -176,11 +192,9 @@ def main(
     bericht: Path = DEFAULT_REPORT,
 ) -> None:
     """Startet die interaktive Bigramm-Abfrage."""
-    texte = lese_ausgabe(ausgabedatei)
-    zeilenzahlen = zeilenzahlen_aus_ausgabe(ausgabedatei)
+    texte, zeilenzahlen = lese_statistiken(ausgabedatei)
     print("Lemma-Bigramm-Häufigkeitsabfrage")
     print("Geben Sie zwei Lemmata ein; mit 'ende' wird das Programm beendet.")
-    letzte_abfrage: tuple[str, str, dict[str, int]] | None = None
     abfragen: list[tuple[str, str, dict[str, int]]] = []
     while True:
         try:
@@ -188,32 +202,37 @@ def main(
         except EOFError:
             print()
             break
-        if lemma_1.lower() in {"ende", "exit", "quit"}:
+        if lemma_1.casefold() in {"ende", "exit", "quit"}:
             break
         if not lemma_1:
             print("Bitte geben Sie ein nichtleeres erstes Lemma ein.")
             continue
-        lemma_2 = input("Lemma 2: ").strip()
-        if lemma_2.lower() in {"ende", "exit", "quit"}:
+        try:
+            lemma_2 = input("Lemma 2: ").strip()
+        except EOFError:
+            print()
+            break
+        if lemma_2.casefold() in {"ende", "exit", "quit"}:
             break
         if not lemma_2:
             print("Bitte geben Sie ein nichtleeres zweites Lemma ein.")
             continue
 
-        haeufigkeiten = {
-            text: bigramm_haeufigkeiten(korpus, korpus_text, lemma_1, lemma_2)
-            for text, korpus_text in TEXTS.items()
-        }
+        alle_haeufigkeiten = bigramm_haeufigkeiten_fuer_texte(
+            korpus, TEXTS, lemma_1, lemma_2
+        )
         # Nur Texte aus der Häufigkeitsausgabe werden ausgegeben.
         haeufigkeiten = {
-            text: haeufigkeit for text, haeufigkeit in haeufigkeiten.items() if text in texte
+            text: haeufigkeit
+            for text, haeufigkeit in alle_haeufigkeiten.items()
+            if text in texte
         }
-        letzte_abfrage = (lemma_1, lemma_2, haeufigkeiten)
-        abfragen.append(letzte_abfrage)
+        abfragen.append((lemma_1, lemma_2, haeufigkeiten))
         print(formatiere_antwort(lemma_1, lemma_2, haeufigkeiten, zeilenzahlen))
     schreibe_bericht(bericht, abfragen, zeilenzahlen)
     print(f"Bericht gespeichert: {bericht}")
-    if letzte_abfrage is not None:
+    if abfragen:
+        letzte_abfrage = abfragen[-1]
         schreibe_svg(grafik, *letzte_abfrage[:2], letzte_abfrage[2], zeilenzahlen)
         print(f"Grafik gespeichert: {grafik}")
 
