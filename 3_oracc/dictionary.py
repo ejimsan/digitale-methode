@@ -183,66 +183,26 @@ def upward(seeds, parents):
     return paths
 
 
-def initial(lemmas, db, ebl_index, oracc_heads, tolerant=False):
-    """Match lemma names and dictionary variants; optionally ignore diacritics."""
-    ebl = set()
-    oracc = set()
-    bases = defaultdict(set)
-    compare = search_key if tolerant else normalized
-    for lemma in lemmas:
-        query = compare(lemma)
-        matched_e = set()
-        matched_o = set()
-        for spelling, rows in ebl_index.items():
-            if compare(spelling) == query:
-                matched_e.update(eid for eid, _, _ in rows)
-        for spelling, heads in oracc_heads.items():
-            if compare(spelling) == query:
-                matched_o.update(heads)
-        for eid, record in db.items():
-            if oracc_links(record, oracc_heads) & matched_o:
-                matched_e.add(eid)
-        for eid in matched_e:
-            bases[('eBL', eid)].add(lemma)
-        for head in matched_o:
-            bases[('Oracc', head)].add(lemma)
-        ebl.update(matched_e)
-        oracc.update(matched_o)
-    return ebl, oracc, bases
-
-
-def type1(lemmas, db, ebl_index, oracc_heads, parents, direct_queries=()):
-    fst_e, fst_o, bases = initial(lemmas, db, ebl_index, oracc_heads)
-    literal_e, literal_o, _ = initial(direct_queries, db, ebl_index, oracc_heads, tolerant=True)
-    direct_e = fst_e | literal_e
-    direct_o = fst_o | literal_o
+def type1(queries, db, ebl_index, oracc_heads, parents):
+    """Look up dictionary spellings and follow recorded links from those matches."""
+    keys = {search_key(query) for query in queries}
+    direct_e = {eid for spelling, rows in ebl_index.items() if search_key(spelling) in keys
+                for eid, _, _ in rows}
+    direct_o = {head for spelling, heads in oracc_heads.items() if search_key(spelling) in keys
+                for head in heads}
+    if direct_o:
+        direct_e.update(eid for eid, record in db.items()
+                        if oracc_links(record, oracc_heads) & direct_o)
     paths = upward(direct_e, parents)
-    literal_paths = upward(literal_e, parents)
-    fst_paths = upward(fst_e, parents)
     linked_o = set(direct_o)
     # Backfill Oracc only when there is no direct Oracc lemma match.
     if not direct_o:
         for eid in paths:
             linked_o.update(oracc_links(db[eid], oracc_heads))
-    candidates = [{'source': 'Oracc', 'id': head, 'name': head}
+    candidates = [{'source': 'Oracc', 'id': head, 'name': head, 'matched_by': ['direct']}
                   for head in sorted(linked_o)]
     for eid, path in sorted(paths.items(), key=lambda item: (len(item[1]), item[0])):
         candidates.append({'source': 'eBL', 'id': eid, 'name': eid,
-                           'upward': len(path) > 1, 'path': path})
-    for candidate in candidates:
-        candidate['fst_lemmas'] = sorted(bases.get((candidate['source'], candidate['id']), ()))
-        eid = candidate['id']
-        if candidate['source'] == 'eBL':
-            direct_match, fst_match = eid in literal_paths, eid in fst_paths
-        else:
-            direct_match, fst_match = eid in literal_o, eid in fst_o
-            if not direct_match and not fst_match:
-                # Oracc backfill inherits the route through its linked eBL entry.
-                linked_entries = [linked for linked in paths
-                                  if eid in oracc_links(db[linked], oracc_heads)]
-                direct_match = any(linked in literal_paths for linked in linked_entries)
-                fst_match = any(linked in fst_paths for linked in linked_entries)
-        candidate['matched_by'] = ([name for name, found in
-                                    (('direct', direct_match), ('FST', fst_match)) if found])
-    return candidates, bases
+                           'upward': len(path) > 1, 'path': path, 'matched_by': ['direct']})
+    return candidates
 

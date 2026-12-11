@@ -1,13 +1,11 @@
-"""BabyFST analysis/generation, Type 2/3 expansion and type priority."""
+"""BabyFST generation, Type 2/3 expansion and type priority."""
 import os
-import re
 import shutil
 import subprocess
-import unicodedata
 from collections import defaultdict
 from itertools import product
 from pathlib import Path
-from dictionary import derived_lists, flat, input_spelling, normalized, oracc_head, oracc_links
+from dictionary import derived_lists, flat, normalized, oracc_head, oracc_links
 
 def locate(binary=None, model=None):
     """Explicit paths > environment settings > standard installation locations."""
@@ -29,15 +27,15 @@ def locate(binary=None, model=None):
     return binary, model
 
 
-def lookup(requests, binary, model, inverse=False):
-    """Keep input/output pairs intact; never guess an answer from broken output."""
+def fst_generate(requests, binary, model):
+    """Generate surface forms from tagged lemmas, retaining the original pairs."""
     requests = list(dict.fromkeys(requests))
     if any('\n' in value or '\r' in value or '\t' in value for value in requests):
-        raise ValueError('Enter one word, without tabs or line breaks.')
+        raise ValueError('BabyFST requests cannot contain tabs or line breaks.')
     result = defaultdict(list)
     for offset in range(0, len(requests), 500):
         batch = requests[offset:offset + 500]
-        command = [str(binary)] + (['-i'] if inverse else []) + [str(model)]
+        command = [str(binary), '-i', str(model)]
         try:
             process = subprocess.run(command, input='\n'.join(batch) + '\n',
                                      text=True, encoding='utf-8', capture_output=True,
@@ -62,30 +60,6 @@ def lookup(requests, binary, model, inverse=False):
     return dict(result)
 
 
-def analyze(word, binary, model):
-    """Submit the input itself, not dictionary forms; retain every FST analysis."""
-    word = unicodedata.normalize('NFC', word).strip()
-    # eBL keyboard input is converted before analysis; retain literal alternatives.
-    lowercase = word.casefold()
-    converted = input_spelling(word)
-    # No hyphen removal, syllable joining, or dictionary-based spelling guesses.
-    requests = list(dict.fromkeys([word, lowercase, converted]))
-    results = lookup(requests, binary, model)
-    analyses = sorted({a for values in results.values() for a in values})
-    lemmas = defaultdict(list)
-    for analysis in analyses:
-        # BabyFST example: parāsu+V+G+ActPart+Sg+Nom.
-        lemma = re.split(r'[+<\[]', analysis, maxsplit=1)[0].strip()
-        if lemma:
-            lemmas[lemma].append(analysis)
-    return {'submitted': requests, 'analyses': analyses, 'lemmas': dict(lemmas)}
-
-
-def fst_generate(analyses, binary, model):
-    """The same interface in the reverse direction: tags -> surface forms."""
-    return lookup(analyses, binary, model, inverse=True)
-
-
 def morphology_rules():
     """The same 324 non-finite tag patterns as v11; FST accepts or rejects each."""
     stems = ('G', 'Gt', 'Gtn', 'D', 'Dt', 'Dtn', 'Š', 'Št', 'Štn', 'N', 'Nt', 'Ntn')
@@ -97,14 +71,15 @@ def morphology_rules():
 
 
 def generate(names, binary, model):
-    requests = sorted({name + suffix for name in names if name for suffix in morphology_rules()})
+    rules = morphology_rules()
+    requests = sorted({name + suffix for name in names if name for suffix in rules})
     generated = fst_generate(requests, binary, model) if requests else {}
     forms = {form for values in generated.values() for form in values}
     return forms, len(requests), len(generated)
 
 
-def type2(selected_o, selected_e, bases, db, oracc_forms, resolve, binary, model):
-    """Generate selected non-finite forms; keep the existing two search scopes."""
+def type2(selected_o, selected_e, db, oracc_forms, resolve, get_forms):
+    """Retrieve selected non-finite forms; keep the existing two search scopes."""
     matches_o = defaultdict(list)
     matches_e = defaultdict(list)
     diagnostics = []
@@ -116,15 +91,14 @@ def type2(selected_o, selected_e, bases, db, oracc_forms, resolve, binary, model
 
     for source, seeds in (('Oracc', selected_o), ('eBL', selected_e)):
         for seed in sorted(seeds):
-            names = set(bases.get((source, seed), ()))
             if source == 'Oracc':
-                names.add(oracc_head(seed))
+                names = {oracc_head(seed)}
             else:
                 record = db[seed]
-                names.add(flat(record.get('lemma')))
+                names = {flat(record.get('lemma'))}
                 names.update(flat(word.get('lemma')) for word in record.get('oraccWords') or []
                              if isinstance(word, dict))
-            generated, attempted, accepted = generate(names, binary, model)
+            generated, attempted, accepted = get_forms(names)
             if source == 'Oracc':
                 for form in sorted(generated):
                     for match in sorted(oracc_index.get(normalized(form), ())):

@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Repeated word input -> lemma expansion/selection -> original Module 1 search."""
 import argparse
+import sqlite3
 import sys
+from contextlib import closing
 from datetime import datetime
+from functools import cached_property, partial
+from lzma import LZMAError
 from pathlib import Path
 from dictionary import DATA_DIR, indices, input_spelling, load_ebl, load_oracc, type1
-from morphology import analyze, combine, locate, morphology_rules, type2, type3
+from fst_database import BUNDLED_PATH, DEFAULT_PATH, VerbDatabase
+from morphology import combine, generate, locate, morphology_rules, type2, type3
 from display import choose_search_results, print_columns, print_final, save_json, select
 from concordance import save_report, search_combinations, text_report
 
@@ -15,28 +20,41 @@ class LemmaPipeline:
         self.db, self.ebl_index = load_ebl(DATA_DIR / 'ebl_woerterbuch.jsonl.gz')
         self.oracc_heads, self.oracc_forms = load_oracc(DATA_DIR / 'oracc.jsonl.gz')
         self.parents, self.children, self.resolve = indices(self.db)
-        self.binary = self.model = None
+        self.verb_db = None
+
+    @cached_property
+    def type2_source(self):
+        """Open the generation source only after the user picks a dictionary lemma."""
+        unavailable = (None, {'source': None, 'rule_patterns': 0})
+        if self.args.no_fst:
+            return unavailable
+        if not self.args.live_fst:
+            path = self.args.fst_db or (BUNDLED_PATH if BUNDLED_PATH.is_file() else DEFAULT_PATH)
+            try:
+                self.verb_db = VerbDatabase(path)
+            except (OSError, EOFError, LZMAError, sqlite3.Error, KeyError, ValueError) as error:
+                print(f'WARNING: verb database unavailable ({path}): {error}')
+            else:
+                return self.verb_db.forms, {'source': 'database', 'rule_patterns': self.verb_db.patterns}
         try:
-            self.binary, self.model = locate(args.flookup, args.transducer)
+            binary, model = locate(self.args.flookup, self.args.transducer)
         except (OSError, RuntimeError) as error:
             print('WARNING:', error)
+            return unavailable
+        return (partial(generate, binary=binary, model=model),
+                {'source': 'live BabyFST', 'rule_patterns': len(morphology_rules())})
+
+    def close(self):
+        if self.verb_db:
+            self.verb_db.close()
 
     def expand(self, word):
         if not word or any(character in word for character in '\n\r\t'):
             raise ValueError('Enter one non-empty word, without tabs or line breaks.')
         print(f'\nINPUT: {word}')
-        analysis = {'submitted': [], 'analyses': [], 'lemmas': {}}
-        if self.binary and self.model:
-            try:
-                analysis = analyze(word, self.binary, self.model)
-            except (OSError, RuntimeError, ValueError) as error:
-                analysis['error'] = str(error)
-                print('WARNING: input analysis unavailable:', error)
-        print('FST lemmas: ' + (', '.join(analysis['lemmas']) or '(none)'))
         direct_queries = list(dict.fromkeys([word, input_spelling(word)]))
-        candidates, bases = type1(analysis['lemmas'], self.db, self.ebl_index,
-                                  self.oracc_heads, self.parents, direct_queries)
-        output = {'query': word, 'input_analysis': analysis, 'direct_queries': direct_queries,
+        candidates = type1(direct_queries, self.db, self.ebl_index, self.oracc_heads, self.parents)
+        output = {'query': word, 'direct_queries': direct_queries,
                   'type1_candidates': candidates, 'final': []}
         if not candidates:
             print('No dictionary candidates. Try another word.')
@@ -45,13 +63,12 @@ class LemmaPipeline:
         selected_o = {row['id'] for row in chosen if row['source'] == 'Oracc'}
         selected_e = {row['id'] for row in chosen if row['source'] == 'eBL'}
         matches_o, matches_e, diagnostics = {}, {}, []
-        generation = not self.args.no_fst and self.binary and self.model
-        if generation:
+        get_forms, inventory = self.type2_source
+        if get_forms:
             matches_o, matches_e, diagnostics = type2(
-                selected_o, selected_e, bases, self.db, self.oracc_forms,
-                self.resolve, self.binary, self.model)
+                selected_o, selected_e, self.db, self.oracc_forms, self.resolve, get_forms)
         elif not self.args.no_fst:
-            print('Type 2 unavailable without FST; Type 1 and Type 3 remain available.')
+            print('Type 2 unavailable without the verb database or BabyFST.')
         relations_o, relations_e = type3(selected_e | set(matches_e), self.db,
                                          self.parents, self.children, self.oracc_heads)
         final = combine(selected_o, selected_e, matches_o, matches_e, relations_o, relations_e)
@@ -60,7 +77,7 @@ class LemmaPipeline:
         output.update({'selected': chosen, 'type2': {'Oracc': dict(matches_o), 'eBL': dict(matches_e)},
                        'type3': {'Oracc': dict(relations_o), 'eBL': dict(relations_e)},
                        'final': final, 'fst_diagnostics': diagnostics,
-                       'fst_inventory': {'rule_patterns': len(morphology_rules()) if generation else 0}})
+                       'fst_inventory': inventory})
         return output
 
 
@@ -95,13 +112,13 @@ def collect_words(pipeline, args):
 
 
 def run(args):
-    pipeline = LemmaPipeline(args)
-    words = collect_words(pipeline, args)
-    if args.single:
-        print_final(words[0]['final'])
-        save_json(args.json, words[0])
-        return words[0]
-    report = search_combinations(words, pipeline.db, pipeline.oracc_heads)
+    with closing(LemmaPipeline(args)) as pipeline:
+        words = collect_words(pipeline, args)
+        if args.single:
+            print_final(words[0]['final'])
+            save_json(args.json, words[0])
+            return words[0]
+        report = search_combinations(words, pipeline.db, pipeline.oracc_heads)
     report['words'] = words
     print('\n' + text_report(report))
     default = Path(__file__).resolve().parent / 'results' / datetime.now().strftime('concordance_%Y%m%d_%H%M%S_%f')
@@ -116,7 +133,11 @@ def main():
     parser.add_argument('--all-seeds', action='store_true', help='Select all Type 1 starting entries')
     parser.add_argument('--all-results', action='store_true', help='Use all final entries for each word')
     parser.add_argument('--no-fst', '--no-generation', dest='no_fst', action='store_true',
-                        help='Skip Type 2 generation; still attempt input analysis')
+                        help='Skip Type 2 expansion')
+    fst_source = parser.add_mutually_exclusive_group()
+    fst_source.add_argument('--fst-db', type=Path, help='Use a different SQLite verb database')
+    fst_source.add_argument('--live-fst', action='store_true',
+                            help='Generate Type 2 forms with BabyFST instead of the database')
     parser.add_argument('--flookup', help='Path to flookup')
     parser.add_argument('--transducer', help='Path to the compiled BabyFST model')
     parser.add_argument('--json', help='JSON output filename')
@@ -130,7 +151,7 @@ def main():
     try:
         run(args)
         return 0
-    except (OSError, RuntimeError, ValueError, EOFError) as error:
+    except (OSError, RuntimeError, ValueError, EOFError, sqlite3.Error) as error:
         print('ERROR:', error, file=sys.stderr)
         return 2
     except KeyboardInterrupt:
