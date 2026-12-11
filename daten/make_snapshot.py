@@ -14,7 +14,11 @@ Aufruf:
   python make_snapshot.py --out snapshot_2026-10-20
   python make_snapshot.py --out snapshot_2026-10-20 --db ebl          # falls die URI keinen Datenbanknamen enthält
   python make_snapshot.py --out snapshot_2026-10-20 --export export/  # statt der Datenbank: mongoexport-Dateien
-  python make_snapshot.py --out snapshot_2026-10-20 --fragmente       # zusätzlich das Fragmentarium
+  python make_snapshot.py --out snapshot_2026-10-20 --fragmente       # zusätzlich die eBL-Bibliothek (Library)
+  python make_snapshot.py --out snapshot_2026-10-20 --nur-oracc       # nur die Oracc-Dateien
+
+Oracc: oracc.jsonl.gz enthält RINAP, RIAo, RIBo, SAAo und Suhu; die Projekte in ORACC_WEITERE
+(ATAE, BALT, CASPo, CCPo, CMAwRo, DCCLT) stehen je in einer eigenen Datei oracc_<projekt>.jsonl.gz.
 """
 import argparse
 import gzip
@@ -214,8 +218,14 @@ def oracc_texts(z, label):
     print(f"  {label}: {stats['dateien']} Dateien, {stats['texte']} Texte (corpusjson), {stats['fehler']} nicht lesbar")
 
 
-def oracc_lines(oracc_dir, mapping):
-    zips = sorted(Path(oracc_dir).glob("*.zip"))
+def project_zips(oracc_dir, projects):
+    """Die Archive der angegebenen Projekte: rinap.zip, rinap-rinap1.zip usw."""
+    return sorted(z for z in Path(oracc_dir).glob("*.zip")
+                  if any(z.stem == p or z.stem.startswith(p + "-") for p in projects))
+
+
+def oracc_lines(oracc_dir, mapping, projects=None):
+    zips = project_zips(oracc_dir, projects) if projects else sorted(Path(oracc_dir).glob("*.zip"))
     if not zips:
         print(f"  keine Oracc-Archive in {Path(oracc_dir).resolve()}")
     for zpath in zips:
@@ -234,6 +244,7 @@ def oracc_lines(oracc_dir, mapping):
                         cands = mapping.get((f.get("cf"), f.get("gw")), [])
                         w.append({"wert": f.get("form", ""),
                                   "oracc": f"{f.get('cf', '')}[{f.get('gw', '')}]{f.get('pos', '')}",
+                                  "sprache": f.get("lang", ""),
                                   "lemma": cands,
                                   "zuordnung": "eindeutig" if len(cands) == 1 else ("mehrdeutig" if cands else "keine")})
                     n_lines += 1
@@ -247,9 +258,19 @@ FRAGMENT_FIELDS = {"museumNumber": 1, "genres": 1, "script": 1, "text.lines": 1}
 CHAPTER_FIELDS = {"textId": 1, "stage": 1, "name": 1, "lines": 1, "manuscripts": 1}
 WORD_FIELDS = {"lemma": 1, "homonym": 1, "guideWord": 1, "pos": 1, "oraccWords": 1}
 
-# Oracc-Projekte mit Königsinschriften und Staatsarchiven. Die Unterprojekte (Bände)
-# werden aus dem Hauptarchiv jedes Projekts ermittelt; die Listen unten dienen nur als Rückfall.
+# Oracc-Projekte. Die Unterprojekte (Bände) werden aus dem Hauptarchiv jedes Projekts
+# ermittelt; ORACC_FALLBACK dient nur als Rückfall.
+# Königsinschriften und Staatsarchive: zusammen in oracc.jsonl.gz (wie bisher)
 ORACC_PROJECTS = ["rinap", "riao", "ribo", "saao", "suhu"]
+# weitere Projekte: je eine Datei oracc_<projekt>.jsonl.gz
+ORACC_WEITERE = {
+    "atae": "Archival Texts of the Assyrian Empire",
+    "balt": "Babylonian Administrative and Legal Texts",
+    "caspo": "Corpus of Akkadian Shuila-Prayers online",
+    "ccpo": "Cuneiform Commentaries Project on Oracc",
+    "cmawro": "Corpus of Mesopotamian Anti-witchcraft Rituals",
+    "dcclt": "Digital Corpus of Cuneiform Lexical Texts",
+}
 ORACC_FALLBACK = {
     "rinap": [f"rinap/rinap{n}" for n in range(1, 6)],
     "saao": [f"saao/saa{n:02d}" for n in range(1, 22)],
@@ -356,7 +377,8 @@ def main():
     ap.add_argument("--tls-ca-file", help="Zertifikat (PEM) der Zertifizierungsstelle des Datenbankservers")
     ap.add_argument("--tls-insecure", action="store_true", help="Zertifikate von Datenbank und Oracc nicht prüfen (nur im Notfall)")
     ap.add_argument("--nur-oracc", action="store_true", help="nur den Oracc-Teil erzeugen (eBL-Dateien nicht neu schreiben)")
-    ap.add_argument("--fragmente", action="store_true", help="auch das Fragmentarium exportieren (Vorsicht: Manuskripte der Kapitel erscheinen dann doppelt)")
+    ap.add_argument("--fragmente", action="store_true", help="auch die eBL-Bibliothek (Library, früher Fragmentarium) exportieren (Vorsicht: Manuskripte der Kapitel erscheinen dann doppelt)")
+    ap.add_argument("--ohne-weitere", action="store_true", help="nur oracc.jsonl.gz, nicht die weiteren Oracc-Projekte (ORACC_WEITERE)")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -400,9 +422,16 @@ def main():
     if not words:
         print("übersprungen: Oracc (ohne words.jsonl keine Zuordnung zu eBL-Lemmata)")
         return
+    weitere = [] if a.ohne_weitere else list(ORACC_WEITERE)
     if not a.no_download:
-        download_oracc(a.oracc, insecure=a.tls_insecure)
-    write(oracc_lines(a.oracc, oracc_map(words())), out / "oracc.jsonl.gz")
+        download_oracc(a.oracc, ORACC_PROJECTS + weitere, insecure=a.tls_insecure)
+    mapping = oracc_map(words())
+    write(oracc_lines(a.oracc, mapping, ORACC_PROJECTS), out / "oracc.jsonl.gz")
+    for p in weitere:
+        if project_zips(a.oracc, [p]):
+            write(oracc_lines(a.oracc, mapping, [p]), out / f"oracc_{p}.jsonl.gz")
+        else:
+            print(f"übersprungen: {p} (kein Archiv in {a.oracc})")
 
 
 if __name__ == "__main__":
