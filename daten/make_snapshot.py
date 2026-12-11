@@ -315,6 +315,9 @@ def fetch(url, dest, ctx):
         print(f"geladen: {url}")
         return True
     except Exception as e:
+        if "CERTIFICATE_VERIFY_FAILED" in str(e):
+            raise SystemExit(f"nicht geladen: {url}\nDas Zertifikat von Oracc lässt sich auf diesem Rechner nicht prüfen. "
+                             "Bitte erneut mit --tls-insecure aufrufen.")
         print(f"nicht geladen: {url} ({e})")
         if dest.exists():
             dest.unlink()
@@ -426,7 +429,10 @@ def main():
     if not a.no_download:
         download_oracc(a.oracc, ORACC_PROJECTS + weitere, insecure=a.tls_insecure)
     mapping = oracc_map(words())
-    write(oracc_lines(a.oracc, mapping, ORACC_PROJECTS), out / "oracc.jsonl.gz")
+    if project_zips(a.oracc, ORACC_PROJECTS):
+        write(oracc_lines(a.oracc, mapping, ORACC_PROJECTS), out / "oracc.jsonl.gz")
+    else:
+        print(f"übersprungen: oracc.jsonl.gz (keine Archive in {a.oracc})")
     for p in weitere:
         if project_zips(a.oracc, [p]):
             write(oracc_lines(a.oracc, mapping, [p]), out / f"oracc_{p}.jsonl.gz")
